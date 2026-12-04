@@ -8,7 +8,7 @@
 
     <title>CareerGenie | Discover Your Future</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,14 +23,15 @@
     <header class="navbar">
 
         <a href="index.html" class="brand">
-            <img src="images/careergenie-logo.png"
+            <img src="{% static 'images/careergenie-logo.png' %}"
                  alt="CareerGenie Logo"
                  class="brand-logo">
         </a>
 
         <nav class="nav-links">
-            <a href="#home">Home</a>
+            <a href="{% url 'home' %}">Home</a>
             <a href="#about">About</a>
+            <a href="{% url 'dash' %}">Dashboard</a>
             <a href="#features">Features</a>
             <a href="#contact">Contact</a>
         </nav>
