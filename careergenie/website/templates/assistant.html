@@ -1,0 +1,528 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CareerGenie | AI Assistant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #F7F5FC;
+    color: #302344;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: #32145F;
+    padding: 12px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(35,15,65,0.15);
+}
+
+.logo img {
+    width: 220px;
+    height: 75px;
+    object-fit: contain;
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #D9C2FF;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #32145F, #7042A7);
+    padding: 40px 7%;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #E9DFF9;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* CHAT CONTAINER */
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.chat-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #EEE7FA;
+    box-shadow: 0 8px 25px rgba(40,20,70,0.08);
+}
+
+/* CHAT HEADER */
+
+.chat-header {
+    background: #32145F;
+    color: white;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.bot-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #7042A7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.chat-header h2 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.chat-header p {
+    font-size: 11px;
+    color: #D9C2FF;
+    margin-top: 3px;
+}
+
+/* CHAT AREA */
+
+.chat-area {
+    height: 390px;
+    overflow-y: auto;
+    padding: 25px;
+    background: #FCFAFF;
+}
+
+.message {
+    max-width: 80%;
+    padding: 13px 17px;
+    border-radius: 13px;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
+
+.bot-message {
+    background: #EEE7FA;
+    color: #32145F;
+    border-bottom-left-radius: 3px;
+}
+
+.user-message {
+    background: #54248D;
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 3px;
+}
+
+/* SUGGESTIONS */
+
+.suggestions {
+    padding: 18px 22px;
+    border-top: 1px solid #EEE7FA;
+}
+
+.suggestions p {
+    font-size: 12px;
+    color: #81778F;
+    margin-bottom: 12px;
+}
+
+.suggestion-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.suggestion-buttons button {
+    padding: 9px 13px;
+    background: #F5F0FC;
+    border: 1px solid #DDD0F0;
+    color: #54248D;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 11px;
+    transition: 0.3s;
+}
+
+.suggestion-buttons button:hover {
+    background: #32145F;
+    color: white;
+}
+
+/* INPUT */
+
+.input-area {
+    display: flex;
+    gap: 12px;
+    padding: 18px 22px;
+    border-top: 1px solid #EEE7FA;
+}
+
+.input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 16px;
+    border: 1px solid #DCCFEE;
+    border-radius: 10px;
+    outline: none;
+    font-size: 13px;
+    background: #FAF9FD;
+}
+
+.input-area input:focus {
+    border-color: #7042A7;
+}
+
+.send-btn {
+    padding: 12px 22px;
+    background: #32145F;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.send-btn:hover {
+    background: #7042A7;
+}
+
+/* DISCLAIMER */
+
+.note {
+    text-align: center;
+    color: #93899F;
+    font-size: 11px;
+    padding: 15px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+footer {
+    background: #32145F;
+    color: #E9DFF9;
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    margin-top: 45px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .logo img {
+        width: 205px;
+        height: 70px;
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .logo img {
+        width: 200px;
+        height: 68px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .chat-area {
+        height: 360px;
+        padding: 18px;
+    }
+
+    .message {
+        max-width: 90%;
+    }
+
+    .input-area {
+        padding: 13px;
+        gap: 8px;
+    }
+
+    .send-btn {
+        padding: 11px 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <img src="images/careergenie-logo.png"
+             alt="CareerGenie Logo">
+    </div>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="career.html">Careers</a>
+        <a href="skills.html">Skills</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="assistant.html" class="active">AI Assistant</a>
+        <a href="progress.html">Progress</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>CareerGenie AI Assistant</h1>
+
+    <p>
+        Your smart career guidance companion.
+        Ask questions and explore your professional possibilities.
+    </p>
+
+</section>
+
+<!-- CHAT INTERFACE -->
+
+<main class="container">
+
+    <div class="chat-card">
+
+        <div class="chat-header">
+
+            <div class="bot-icon">🤖</div>
+
+            <div>
+                <h2>CareerGenie Assistant</h2>
+                <p>Career Guidance Chat Interface</p>
+            </div>
+
+        </div>
+
+        <div class="chat-area" id="chatArea">
+
+            <div class="message bot-message">
+                Hello! Welcome to CareerGenie. 👋
+                <br>
+                I can help you explore careers, understand
+                professional skills and plan your learning journey.
+                <br><br>
+                How can I help you today?
+            </div>
+
+        </div>
+
+        <!-- SUGGESTIONS -->
+
+        <div class="suggestions">
+
+            <p>Suggested Questions</p>
+
+            <div class="suggestion-buttons">
+
+                <button type="button"
+                onclick="quickMessage('How can I become a UI/UX Designer?')">
+                    UI/UX Designer
+                </button>
+
+                <button type="button"
+                onclick="quickMessage('What skills are needed for Graphic Design?')">
+                    Graphic Design Skills
+                </button>
+
+                <button type="button"
+                onclick="quickMessage('How can I improve my career skills?')">
+                    Improve Skills
+                </button>
+
+                <button type="button"
+                onclick="quickMessage('How can I prepare for a job?')">
+                    Job Preparation
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- MESSAGE INPUT -->
+
+        <form class="input-area" id="chatForm">
+
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Ask your career-related question..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" class="send-btn">
+                Send
+            </button>
+
+        </form>
+
+        <div class="note">
+            This is a demonstration chat interface.
+            AI-powered responses require backend/API integration.
+        </div>
+
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 CareerGenie. All Rights Reserved.
+</footer>
+
+<!-- CHAT JAVASCRIPT -->
+
+<script>
+
+const chatArea = document.getElementById("chatArea");
+const userInput = document.getElementById("userInput");
+const chatForm = document.getElementById("chatForm");
+
+function addMessage(text, type) {
+
+    const message = document.createElement("div");
+
+    message.className = "message " + type;
+    message.textContent = text;
+
+    chatArea.appendChild(message);
+
+    chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+function getReply(question) {
+
+    const q = question.toLowerCase();
+
+    if (q.includes("ui/ux") || q.includes("ui ux")) {
+        return "To become a UI/UX Designer, learn design principles, user research, wireframing, prototyping and usability testing. Practice with design projects and build a portfolio.";
+    }
+
+    if (q.includes("graphic")) {
+        return "Graphic Designers need creativity, typography, colour theory, layout design and tools such as Photoshop, Illustrator and Canva. Start with small design projects.";
+    }
+
+    if (q.includes("skill")) {
+        return "Start by identifying the skills needed for your chosen career. Learn one skill at a time, practice regularly and create projects to improve your knowledge.";
+    }
+
+    if (q.includes("job") || q.includes("interview")) {
+        return "Prepare a professional resume, build a portfolio, improve communication skills and practice common interview questions. Internships can also help you gain experience.";
+    }
+
+    if (q.includes("web")) {
+        return "To become a Web Developer, start with HTML, CSS and JavaScript. Then learn responsive design, databases and backend development. Build practical websites.";
+    }
+
+    if (q.includes("data")) {
+        return "A Data Analyst should learn Excel, SQL, Python, statistics and data visualization. Practice by analyzing real datasets and creating projects.";
+    }
+
+    if (q.includes("hello") || q.includes("hi")) {
+        return "Hello! Welcome to CareerGenie. How can I help you with your career journey?";
+    }
+
+    return "Thank you for your question! Start by identifying your career goal, learning the required skills and building practical projects. This is a basic demonstration response; connect an AI API for personalized answers.";
+}
+
+function sendMessage(question) {
+
+    const text = question.trim();
+
+    if (!text) return;
+
+    addMessage(text, "user-message");
+
+    userInput.value = "";
+
+    const reply = getReply(text);
+
+    setTimeout(function() {
+        addMessage(reply, "bot-message");
+    }, 400);
+}
+
+chatForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    sendMessage(userInput.value);
+
+});
+
+function quickMessage(question) {
+    sendMessage(question);
+}
+
+</script>
+
+</body>
+</html>

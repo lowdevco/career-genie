@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerGenie | Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #160b35, #32136b, #5424a8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        /* Navigation */
+
+        .navbar {
+            position: absolute;
+            top: 25px;
+            right: 7%;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 10px 22px;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background: white;
+            color: #32136b;
+        }
+
+        /* Login Card */
+
+        .login-card {
+            width: 100%;
+            max-width: 430px;
+            background: #ffffff;
+            padding: 38px 35px;
+            border-radius: 22px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+            text-align: center;
+        }
+
+        /* Logo */
+
+        .brand-logo {
+            width: 190px;
+            height: 85px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 12px;
+        }
+
+        .login-card h2 {
+            color: #32136b;
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        /* Form */
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #30234a;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #ddd4ed;
+            border-radius: 10px;
+            outline: none;
+            font-size: 13px;
+            background: #faf9fd;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #6938b5;
+            box-shadow: 0 0 0 3px rgba(105,56,181,0.10);
+            background: white;
+        }
+
+        /* Login Button */
+
+        .start-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #32136b, #713bc1);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+
+        .start-btn:hover {
+            background: linear-gradient(135deg, #24104e, #5424a8);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(50,19,107,0.25);
+        }
+
+        #message {
+            color: #d12b55;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        .footer-text {
+            color: #aaa;
+            font-size: 11px;
+            margin-top: 25px;
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 30px 22px;
+            }
+
+            .navbar {
+                top: 20px;
+                right: 20px;
+            }
+
+            .brand-logo {
+                width: 165px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+    </nav>
+
+    <div class="login-card">
+
+        <!-- CareerGenie Logo -->
+
+        <img
+            src="images/careergenie-logo.png"
+            alt="CareerGenie Logo"
+            class="brand-logo"
+        >
+
+        <h2>Welcome Back!</h2>
+
+        <p class="subtitle">
+            Login to continue your career journey
+        </p>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="start-btn">
+                Login
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <p class="footer-text">
+            © 2026 CareerGenie. All Rights Reserved.
+        </p>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

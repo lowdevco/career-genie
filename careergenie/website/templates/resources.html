@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerGenie | Learning Resources</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f7f5fc;
+    color: #29213c;
+}
+
+header {
+    background: #35145f;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    box-shadow: 0 4px 15px rgba(35, 15, 65, .15);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: .3px;
+}
+
+.logo span {
+    color: #d6b5ff;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 0 25px;
+}
+
+.heading {
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    font-size: 32px;
+    color: #35145f;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #777080;
+    font-size: 14px;
+}
+
+.intro {
+    background: linear-gradient(120deg, #35145f, #7041a5);
+    color: white;
+    padding: 32px;
+    border-radius: 18px;
+    margin-bottom: 35px;
+}
+
+.intro h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.intro p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #eee4ff;
+}
+
+.section-title {
+    color: #35145f;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(50, 20, 90, .06);
+    transition: .3s;
+    border: 1px solid #eee7f8;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(50, 20, 90, .12);
+}
+
+.card-icon {
+    width: 52px;
+    height: 52px;
+    background: #eee5fa;
+    color: #64339b;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    font-size: 17px;
+    color: #35145f;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 13px;
+    color: #777080;
+    line-height: 1.7;
+    min-height: 65px;
+    margin-bottom: 18px;
+}
+
+.card a {
+    display: inline-block;
+    background: #4b2377;
+    color: white;
+    text-decoration: none;
+    padding: 10px 17px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.card a:hover {
+    background: #7544aa;
+}
+
+.tip {
+    margin-top: 35px;
+    padding: 22px;
+    background: #eee5fa;
+    border-left: 5px solid #7041a5;
+    border-radius: 10px;
+}
+
+.tip h3 {
+    color: #35145f;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.tip p {
+    font-size: 13px;
+    color: #655a70;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    padding: 23px;
+    margin-top: 45px;
+    background: #35145f;
+    color: white;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .heading h1 {
+        font-size: 25px;
+    }
+
+    .intro {
+        padding: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Career<span>Genie</span></div>
+    <a href="dashboard.html">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Learning Resources</h1>
+        <p>Explore useful resources and improve your professional skills.</p>
+    </div>
+
+    <div class="intro">
+        <h2>Learn. Grow. Achieve.</h2>
+        <p>
+            Discover free learning platforms, online courses and career
+            preparation resources to build your skills and achieve
+            your career goals.
+        </p>
+    </div>
+
+    <h2 class="section-title">Explore Resources</h2>
+
+    <div class="resource-grid">
+
+        <div class="card">
+            <div class="card-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h3>Online Courses</h3>
+            <p>Learn new skills through structured online courses and professional training.</p>
+            <a href="https://www.coursera.org/" target="_blank">Explore Courses</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">
+                <i class="fab fa-youtube"></i>
+            </div>
+            <h3>YouTube Learning</h3>
+            <p>Watch educational videos and tutorials to improve your practical knowledge.</p>
+            <a href="https://www.youtube.com/" target="_blank">Start Learning</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">
+                <i class="fas fa-code"></i>
+            </div>
+            <h3>Programming Skills</h3>
+            <p>Improve your coding knowledge with interactive programming lessons.</p>
+            <a href="https://www.freecodecamp.org/" target="_blank">Learn Coding</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">
+                <i class="fas fa-palette"></i>
+            </div>
+            <h3>Design Resources</h3>
+            <p>Explore creative design tools and improve your UI/UX design knowledge.</p>
+            <a href="https://www.figma.com/resource-library/" target="_blank">Explore Design</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">
+                <i class="fas fa-briefcase"></i>
+            </div>
+            <h3>Career Preparation</h3>
+            <p>Prepare for your professional journey with career guidance and interview tips.</p>
+            <a href="https://www.linkedin.com/learning/" target="_blank">Explore Careers</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">
+                <i class="fas fa-certificate"></i>
+            </div>
+            <h3>Free Learning</h3>
+            <p>Discover free educational courses and opportunities to develop new skills.</p>
+            <a href="https://www.edx.org/" target="_blank">Discover More</a>
+        </div>
+
+    </div>
+
+    <div class="tip">
+        <h3><i class="fas fa-lightbulb"></i> Learning Tip</h3>
+        <p>
+            Choose resources based on your career interests.
+            Practice regularly, complete courses and keep improving
+            your skills to reach your career goals.
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 CareerGenie | Your Personalized Career Guidance Platform
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CareerGenie | Explore Careers</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #F7F5FC;
+    color: #302344;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: #32145F;
+    padding: 12px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(35,15,65,0.15);
+}
+
+.logo img {
+    width: 200px;
+    height: 68px;
+    object-fit: contain;
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #D9C2FF;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #32145F, #7042A7);
+    padding: 65px 7%;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.hero p {
+    font-size: 14px;
+    color: #E9DFF9;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: auto;
+}
+
+/* MAIN */
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 45px 6%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.section-title h2 {
+    color: #32145F;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.section-title p {
+    color: #81778F;
+    font-size: 13px;
+}
+
+/* CAREER GRID */
+
+.career-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.career-card {
+    background: white;
+    padding: 28px 24px;
+    border-radius: 15px;
+    border: 1px solid #EEE7FA;
+    box-shadow: 0 5px 18px rgba(40,20,70,0.05);
+    transition: 0.3s;
+}
+
+.career-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(50,20,95,0.12);
+}
+
+.icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #EEE7FA;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 17px;
+}
+
+.career-card h3 {
+    color: #32145F;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.career-card p {
+    color: #81778F;
+    font-size: 12px;
+    line-height: 1.8;
+    min-height: 65px;
+}
+
+.career-card a {
+    display: inline-block;
+    margin-top: 17px;
+    background: #32145F;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.career-card a:hover {
+    background: #7042A7;
+}
+
+/* GUIDANCE */
+
+.guidance {
+    margin-top: 45px;
+    padding: 35px;
+    background: #EEE7FA;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.guidance h2 {
+    color: #32145F;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.guidance p {
+    color: #665B76;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+
+footer {
+    background: #32145F;
+    color: #E9DFF9;
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    margin-top: 45px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .career-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+
+    .navbar {
+        justify-content: center;
+    }
+
+    .logo img {
+        width: 185px;
+        height: 62px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .career-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .container {
+        padding: 30px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <img src="images/careergenie-logo.png"
+             alt="CareerGenie Logo">
+    </div>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="career.html" class="active">Careers</a>
+        <a href="skills.html">Skills</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="assistant.html">AI Assistant</a>
+        <a href="progress.html">Progress</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>Explore Your Career</h1>
+
+    <p>
+        Discover career opportunities that match your interests,
+        skills and ambitions. Find the right direction for your future
+        with CareerGenie.
+    </p>
+
+</section>
+
+<!-- CAREER OPTIONS -->
+
+<main class="container">
+
+    <div class="section-title">
+
+        <h2>Discover Career Opportunities</h2>
+
+        <p>
+            Explore different professional fields and find your path.
+        </p>
+
+    </div>
+
+    <div class="career-grid">
+
+        <div class="career-card">
+            <div class="icon">🎨</div>
+            <h3>Graphic Designer</h3>
+            <p>
+                Create visual content, digital designs,
+                branding materials and creative graphics.
+            </p>
+            <a href="skills.html">Explore Skills →</a>
+        </div>
+
+        <div class="career-card">
+            <div class="icon">💻</div>
+            <h3>Web Developer</h3>
+            <p>
+                Build websites and web applications
+                using modern web technologies.
+            </p>
+            <a href="skills.html">Explore Skills →</a>
+        </div>
+
+        <div class="career-card">
+            <div class="icon">✨</div>
+            <h3>UI/UX Designer</h3>
+            <p>
+                Design user-friendly digital experiences
+                with creativity and usability.
+            </p>
+            <a href="skills.html">Explore Skills →</a>
+        </div>
+
+        <div class="career-card">
+            <div class="icon">📊</div>
+            <h3>Data Analyst</h3>
+            <p>
+                Analyze information, discover patterns
+                and support data-driven decisions.
+            </p>
+            <a href="skills.html">Explore Skills →</a>
+        </div>
+
+        <div class="career-card">
+            <div class="icon">📱</div>
+            <h3>Digital Marketer</h3>
+            <p>
+                Promote products and services through
+                digital platforms and online strategies.
+            </p>
+            <a href="skills.html">Explore Skills →</a>
+        </div>
+
+        <div class="career-card">
+            <div class="icon">🤖</div>
+            <h3>AI Specialist</h3>
+            <p>
+                Work with artificial intelligence
+                technologies and intelligent applications.
+            </p>
+            <a href="skills.html">Explore Skills →</a>
+        </div>
+
+    </div>
+
+    <!-- GUIDANCE -->
+
+    <section class="guidance">
+
+        <h2>Build Your Future with CareerGenie</h2>
+
+        <p>
+            Explore your interests, identify your strengths
+            and understand the skills required for your dream career.
+            CareerGenie helps you take the next step towards
+            your professional goals.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 CareerGenie. All Rights Reserved.
+</footer>
+
+</body>
+</html>

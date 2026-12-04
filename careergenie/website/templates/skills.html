@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CareerGenie | Skill Gap Analysis</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #F7F5FC;
+    color: #302344;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: #32145F;
+    padding: 12px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(35,15,65,0.15);
+}
+
+.logo img {
+    width: 200px;
+    height: 68px;
+    object-fit: contain;
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #D9C2FF;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #32145F, #7042A7);
+    padding: 55px 7%;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #E9DFF9;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* CONTAINER */
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 40px 6%;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    color: #32145F;
+    font-size: 23px;
+}
+
+.section-heading p {
+    color: #81778F;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* INPUT CARD */
+
+.analysis-card {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #EEE7FA;
+    box-shadow: 0 5px 18px rgba(40,20,70,0.05);
+}
+
+.input-group {
+    margin-bottom: 22px;
+}
+
+.input-group label {
+    display: block;
+    color: #32145F;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.input-group select,
+.input-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #DDD3EE;
+    border-radius: 9px;
+    background: #FAF9FD;
+    outline: none;
+    font-size: 13px;
+    color: #302344;
+}
+
+.input-group select:focus,
+.input-group input:focus {
+    border-color: #7042A7;
+    box-shadow: 0 0 0 3px rgba(112,66,167,0.1);
+}
+
+.analyze-btn {
+    width: 100%;
+    background: linear-gradient(120deg, #32145F, #7042A7);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.analyze-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(50,20,95,0.2);
+}
+
+/* RESULTS */
+
+.result-section {
+    display: none;
+    margin-top: 30px;
+}
+
+.result-card {
+    background: white;
+    border: 1px solid #EEE7FA;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 18px;
+}
+
+.result-card h3 {
+    color: #32145F;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill-tag {
+    background: #EEE7FA;
+    color: #512A85;
+    padding: 8px 14px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.gap-tag {
+    background: #FFF0DB;
+    color: #96601B;
+    padding: 8px 14px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.result-note {
+    color: #81778F;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #32145F;
+    color: #E9DFF9;
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    margin-top: 45px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .logo img {
+        width: 185px;
+        height: 62px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .container {
+        padding: 30px 5%;
+    }
+
+    .analysis-card {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <img src="images/careergenie-logo.png"
+             alt="CareerGenie Logo">
+    </div>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="career.html">Careers</a>
+        <a href="skills.html" class="active">Skills</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="assistant.html">AI Assistant</a>
+        <a href="progress.html">Progress</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>Skill Gap Analysis</h1>
+
+    <p>
+        Identify your current skills and discover the skills
+        required to achieve your dream career.
+    </p>
+
+</section>
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+    <div class="section-heading">
+        <h2>Analyze Your Skills</h2>
+        <p>Enter your career goal and current skills below.</p>
+    </div>
+
+    <section class="analysis-card">
+
+        <form id="skillForm">
+
+            <div class="input-group">
+
+                <label for="career">Select Your Career Goal</label>
+
+                <select id="career" required>
+
+                    <option value="">Choose your career</option>
+
+                    <option value="Graphic Designer">
+                        Graphic Designer
+                    </option>
+
+                    <option value="Web Developer">
+                        Web Developer
+                    </option>
+
+                    <option value="UI/UX Designer">
+                        UI/UX Designer
+                    </option>
+
+                    <option value="Data Analyst">
+                        Data Analyst
+                    </option>
+
+                    <option value="Digital Marketer">
+                        Digital Marketer
+                    </option>
+
+                    <option value="AI Specialist">
+                        AI Specialist
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="input-group">
+
+                <label for="currentSkills">
+                    Enter Your Current Skills
+                </label>
+
+                <input
+                    type="text"
+                    id="currentSkills"
+                    placeholder="Example: HTML, CSS, Photoshop"
+                    required
+                >
+
+            </div>
+
+            <button type="submit" class="analyze-btn">
+                Analyze My Skills
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- RESULT -->
+
+    <section class="result-section" id="resultSection">
+
+        <div class="section-heading">
+            <h2>Your Skill Analysis Result</h2>
+            <p>Compare your skills with the selected career requirements.</p>
+        </div>
+
+        <div class="result-card">
+
+            <h3>Career Goal</h3>
+            <p id="careerResult"></p>
+
+        </div>
+
+        <div class="result-card">
+
+            <h3>Current Skills</h3>
+
+            <div class="skill-list" id="currentResult"></div>
+
+        </div>
+
+        <div class="result-card">
+
+            <h3>Skills You Need to Learn</h3>
+
+            <div class="skill-list" id="gapResult"></div>
+
+            <p class="result-note" id="resultNote"></p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 CareerGenie. All Rights Reserved.
+</footer>
+
+<script>
+
+const careerSkills = {
+
+    "Graphic Designer": [
+        "Photoshop",
+        "Illustrator",
+        "Typography",
+        "Color Theory",
+        "Layout Design"
+    ],
+
+    "Web Developer": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Responsive Design",
+        "Git"
+    ],
+
+    "UI/UX Designer": [
+        "Figma",
+        "Wireframing",
+        "Prototyping",
+        "User Research",
+        "Typography"
+    ],
+
+    "Data Analyst": [
+        "Excel",
+        "SQL",
+        "Python",
+        "Data Visualization",
+        "Statistics"
+    ],
+
+    "Digital Marketer": [
+        "SEO",
+        "Social Media Marketing",
+        "Content Creation",
+        "Google Analytics",
+        "Email Marketing"
+    ],
+
+    "AI Specialist": [
+        "Python",
+        "Machine Learning",
+        "Statistics",
+        "Data Analysis",
+        "Deep Learning"
+    ]
+
+};
+
+document.getElementById("skillForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const career = document.getElementById("career").value;
+
+    const currentInput = document.getElementById("currentSkills").value;
+
+    const currentSkills = currentInput
+        .split(",")
+        .map(skill => skill.trim())
+        .filter(skill => skill.length > 0);
+
+    const requiredSkills = careerSkills[career];
+
+    const normalizedCurrent = currentSkills.map(skill =>
+        skill.toLowerCase()
+    );
+
+    const gaps = requiredSkills.filter(skill =>
+        !normalizedCurrent.includes(skill.toLowerCase())
+    );
+
+    document.getElementById("careerResult").textContent = career;
+
+    const currentResult = document.getElementById("currentResult");
+    const gapResult = document.getElementById("gapResult");
+
+    currentResult.innerHTML = "";
+    gapResult.innerHTML = "";
+
+    currentSkills.forEach(skill => {
+
+        const tag = document.createElement("span");
+        tag.className = "skill-tag";
+        tag.textContent = skill;
+
+        currentResult.appendChild(tag);
+
+    });
+
+    if (gaps.length === 0) {
+
+        const tag = document.createElement("span");
+        tag.className = "skill-tag";
+        tag.textContent = "All listed skills covered!";
+
+        gapResult.appendChild(tag);
+
+    } else {
+
+        gaps.forEach(skill => {
+
+            const tag = document.createElement("span");
+            tag.className = "gap-tag";
+            tag.textContent = skill;
+
+            gapResult.appendChild(tag);
+
+        });
+
+    }
+
+    document.getElementById("resultNote").textContent =
+        "This is a basic rule-based skill comparison. " +
+        "Learn the identified skills to strengthen your career preparation.";
+
+    document.getElementById("resultSection").style.display = "block";
+
+    document.getElementById("resultSection").scrollIntoView({
+        behavior: "smooth"
+    });
+
+});
+
+</script>
+
+</body>
+</html>

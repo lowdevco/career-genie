@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CareerGenie | Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #F7F5FC;
+    color: #29213A;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: #32145F;
+    padding: 12px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(35,15,65,0.15);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 175px;
+    height: 58px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #D9C2FF;
+}
+
+/* MAIN CONTENT */
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 45px 6%;
+}
+
+/* WELCOME SECTION */
+
+.welcome {
+    background: linear-gradient(120deg, #32145F, #7042A7);
+    padding: 40px;
+    border-radius: 18px;
+    color: white;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 25px rgba(50,20,95,0.15);
+}
+
+.welcome h1 {
+    font-size: 29px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #E9DFF9;
+}
+
+/* SECTION HEADING */
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    color: #32145F;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.section-heading p {
+    color: #81778F;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* MODULE CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 27px 23px;
+    border-radius: 15px;
+    border: 1px solid #EEE7FA;
+    box-shadow: 0 5px 18px rgba(40,20,70,0.05);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(50,20,95,0.12);
+    border-color: #CBB5ED;
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #EEE7FA;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    color: #32145F;
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.card p {
+    color: #81778F;
+    font-size: 12px;
+    line-height: 1.8;
+    min-height: 45px;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 18px;
+    background: #32145F;
+    color: white;
+    text-decoration: none;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.card a:hover {
+    background: #7042A7;
+}
+
+/* INFO SECTION */
+
+.info-section {
+    margin-top: 40px;
+    background: #EEE7FA;
+    padding: 28px;
+    border-radius: 15px;
+}
+
+.info-section h2 {
+    color: #32145F;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.info-section p {
+    color: #665B76;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+
+footer {
+    background: #32145F;
+    text-align: center;
+    padding: 20px;
+    color: #E9DFF9;
+    font-size: 12px;
+    margin-top: 45px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 28px 22px;
+    }
+
+    .welcome h1 {
+        font-size: 23px;
+    }
+
+    .container {
+        padding: 30px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <img src="images/careergenie-logo.png"
+             alt="CareerGenie Logo">
+    </div>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="career.html">Careers</a>
+        <a href="skills.html">Skills</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="assistant.html">AI Assistant</a>
+        <a href="progress.html">Progress</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+
+</header>
+
+<!-- MAIN DASHBOARD -->
+
+<main class="container">
+
+    <!-- WELCOME -->
+
+    <section class="welcome">
+
+        <h1>Welcome to CareerGenie!</h1>
+
+        <p>
+            Discover your potential, explore career opportunities
+            and build your personalized career roadmap.
+            Your future journey starts here.
+        </p>
+
+    </section>
+
+    <!-- MODULES -->
+
+    <section>
+
+        <div class="section-heading">
+            <h2>Explore Your Dashboard</h2>
+            <p>Everything you need to plan your career journey.</p>
+        </div>
+
+        <div class="cards">
+
+            <!-- CAREER -->
+
+            <div class="card">
+                <div class="card-icon">🎯</div>
+
+                <h3>Explore Careers</h3>
+
+                <p>
+                    Discover different career opportunities
+                    based on your interests and goals.
+                </p>
+
+                <a href="career.html">Explore Now →</a>
+            </div>
+
+            <!-- SKILLS -->
+
+            <div class="card">
+                <div class="card-icon">💡</div>
+
+                <h3>Skill Gap Analysis</h3>
+
+                <p>
+                    Identify your current skills and understand
+                    which skills you need to improve.
+                </p>
+
+                <a href="skills.html">Analyze Skills →</a>
+            </div>
+
+            <!-- ROADMAP -->
+
+            <div class="card">
+                <div class="card-icon">🗺️</div>
+
+                <h3>Career Roadmap</h3>
+
+                <p>
+                    Follow a structured learning path
+                    to achieve your career goals.
+                </p>
+
+                <a href="roadmap.html">View Roadmap →</a>
+            </div>
+
+            <!-- AI ASSISTANT -->
+
+            <div class="card">
+                <div class="card-icon">🤖</div>
+
+                <h3>AI Assistant</h3>
+
+                <p>
+                    Get career guidance and helpful suggestions
+                    for your professional journey.
+                </p>
+
+                <a href="assistant.html">Ask AI →</a>
+            </div>
+
+            <!-- PROGRESS -->
+
+            <div class="card">
+                <div class="card-icon">📊</div>
+
+                <h3>Progress Tracking</h3>
+
+                <p>
+                    Track your learning activities and
+                    monitor your career preparation progress.
+                </p>
+
+                <a href="progress.html">View Progress →</a>
+            </div>
+
+            <!-- PROFILE -->
+
+            <div class="card">
+                <div class="card-icon">👤</div>
+
+                <h3>My Profile</h3>
+
+                <p>
+                    View and manage your personal information,
+                    educational details and career goals.
+                </p>
+
+                <a href="profile.html">View Profile →</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+
+    <section class="info-section">
+
+        <h2>Your Career Journey Starts Here!</h2>
+
+        <p>
+            CareerGenie is an AI-based career guidance platform
+            designed to help students and graduates discover
+            suitable career paths, identify skill gaps and
+            create personalized learning roadmaps for their future.
+        </p>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 CareerGenie. All Rights Reserved.
+</footer>
+
+</body>
+</html>

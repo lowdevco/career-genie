@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CareerGenie | Progress Tracking</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #F7F5FC;
+    color: #302344;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: #32145F;
+    padding: 12px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(35,15,65,0.15);
+}
+
+.logo img {
+    width: 220px;
+    height: 75px;
+    object-fit: contain;
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #D9C2FF;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #32145F, #7042A7);
+    padding: 45px 7%;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #E9DFF9;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* MAIN */
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 40px 6%;
+}
+
+.section-title {
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    color: #32145F;
+    font-size: 23px;
+}
+
+.section-title p {
+    color: #81778F;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* SUMMARY CARDS */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.summary-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #EEE7FA;
+    box-shadow: 0 5px 18px rgba(40,20,70,0.05);
+}
+
+.summary-card span {
+    font-size: 25px;
+}
+
+.summary-card h3 {
+    color: #81778F;
+    font-size: 12px;
+    margin-top: 13px;
+}
+
+.summary-card h2 {
+    color: #32145F;
+    font-size: 26px;
+    margin-top: 5px;
+}
+
+/* PROGRESS SECTION */
+
+.progress-box {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #EEE7FA;
+    box-shadow: 0 5px 18px rgba(40,20,70,0.05);
+    margin-bottom: 30px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.progress-heading h3 {
+    color: #32145F;
+    font-size: 17px;
+}
+
+.progress-heading span {
+    color: #7042A7;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.progress-track {
+    width: 100%;
+    height: 13px;
+    background: #EEE7FA;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #54248D, #9B6BD3);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* TASK SECTION */
+
+.task-box {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #EEE7FA;
+    box-shadow: 0 5px 18px rgba(40,20,70,0.05);
+}
+
+.task-box h2 {
+    color: #32145F;
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.task-box > p {
+    color: #81778F;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px 0;
+    border-bottom: 1px solid #F0EBF7;
+}
+
+.task:last-child {
+    border-bottom: none;
+}
+
+.task input {
+    width: 18px;
+    height: 18px;
+    accent-color: #54248D;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.task label {
+    color: #49375F;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.task input:checked + label {
+    color: #948AA0;
+    text-decoration: line-through;
+}
+
+/* GOAL SECTION */
+
+.goal-box {
+    margin-top: 30px;
+    padding: 28px;
+    background: #EEE7FA;
+    border-radius: 15px;
+}
+
+.goal-box h2 {
+    color: #32145F;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.goal-box p {
+    color: #665B76;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+
+footer {
+    background: #32145F;
+    color: #E9DFF9;
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    margin-top: 45px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .logo img {
+        width: 205px;
+        height: 70px;
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .logo img {
+        width: 200px;
+        height: 68px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 30px 5%;
+    }
+
+    .progress-box,
+    .task-box {
+        padding: 22px 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <img src="images/careergenie-logo.png"
+             alt="CareerGenie Logo">
+    </div>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="career.html">Careers</a>
+        <a href="skills.html">Skills</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="assistant.html">AI Assistant</a>
+        <a href="progress.html" class="active">Progress</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>Track Your Progress</h1>
+
+    <p>
+        Monitor your learning journey, complete your tasks
+        and stay focused on your career goals.
+    </p>
+
+</section>
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+    <section class="section-title">
+        <h2>Your Learning Overview</h2>
+        <p>Keep track of your career development activities.</p>
+    </section>
+
+    <!-- SUMMARY -->
+
+    <section class="summary-grid">
+
+        <div class="summary-card">
+            <span>📚</span>
+            <h3>Total Learning Tasks</h3>
+            <h2 id="totalTasks">6</h2>
+        </div>
+
+        <div class="summary-card">
+            <span>✅</span>
+            <h3>Completed Tasks</h3>
+            <h2 id="completedTasks">0</h2>
+        </div>
+
+        <div class="summary-card">
+            <span>🎯</span>
+            <h3>Overall Progress</h3>
+            <h2 id="overallProgress">0%</h2>
+        </div>
+
+    </section>
+
+    <!-- PROGRESS BAR -->
+
+    <section class="progress-box">
+
+        <div class="progress-heading">
+            <h3>Career Development Progress</h3>
+            <span id="progressText">0%</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+    </section>
+
+    <!-- TASKS -->
+
+    <section class="task-box">
+
+        <h2>My Learning Activities</h2>
+
+        <p>
+            Mark each activity as completed when you finish it.
+        </p>
+
+        <div class="task">
+            <input type="checkbox" id="task1">
+            <label for="task1">Understand career fundamentals</label>
+        </div>
+
+        <div class="task">
+            <input type="checkbox" id="task2">
+            <label for="task2">Learn essential professional skills</label>
+        </div>
+
+        <div class="task">
+            <input type="checkbox" id="task3">
+            <label for="task3">Practice relevant tools and technologies</label>
+        </div>
+
+        <div class="task">
+            <input type="checkbox" id="task4">
+            <label for="task4">Complete practical projects</label>
+        </div>
+
+        <div class="task">
+            <input type="checkbox" id="task5">
+            <label for="task5">Build a professional portfolio</label>
+        </div>
+
+        <div class="task">
+            <input type="checkbox" id="task6">
+            <label for="task6">Prepare for internships and job opportunities</label>
+        </div>
+
+    </section>
+
+    <!-- GOAL -->
+
+    <section class="goal-box">
+
+        <h2>Keep Growing Every Day!</h2>
+
+        <p>
+            Every small learning activity brings you closer
+            to your career goals. Stay consistent, practice
+            your skills and continue improving your knowledge
+            with CareerGenie.
+        </p>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 CareerGenie. All Rights Reserved.
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const tasks = document.querySelectorAll(
+    '.task input[type="checkbox"]'
+);
+
+const totalTasks = document.getElementById("totalTasks");
+const completedTasks = document.getElementById("completedTasks");
+const overallProgress = document.getElementById("overallProgress");
+const progressText = document.getElementById("progressText");
+const progressFill = document.getElementById("progressFill");
+
+function updateProgress() {
+
+    const total = tasks.length;
+
+    let completed = 0;
+
+    tasks.forEach(function(task) {
+        if (task.checked) {
+            completed++;
+        }
+    });
+
+    const percentage = Math.round(
+        (completed / total) * 100
+    );
+
+    totalTasks.textContent = total;
+    completedTasks.textContent = completed;
+    overallProgress.textContent = percentage + "%";
+    progressText.textContent = percentage + "%";
+    progressFill.style.width = percentage + "%";
+}
+
+tasks.forEach(function(task) {
+    task.addEventListener("change", updateProgress);
+});
+
+updateProgress();
+
+</script>
+
+</body>
+</html>

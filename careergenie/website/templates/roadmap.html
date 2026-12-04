@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CareerGenie | Career Roadmap</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #F7F5FC;
+    color: #302344;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: #32145F;
+    padding: 12px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(35,15,65,0.15);
+}
+
+.logo img {
+    width: 220px;
+    height: 75px;
+    object-fit: contain;
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #D9C2FF;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #32145F, #7042A7);
+    padding: 55px 7%;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 14px;
+    color: #E9DFF9;
+    line-height: 1.8;
+}
+
+/* MAIN */
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 45px 6%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    color: #32145F;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.section-title p {
+    color: #81778F;
+    font-size: 13px;
+}
+
+/* CAREER SELECTOR */
+
+.career-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #EEE7FA;
+    margin-bottom: 35px;
+    box-shadow: 0 5px 18px rgba(40,20,70,0.05);
+}
+
+.career-box label {
+    display: block;
+    color: #32145F;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.career-box select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #DCCFEE;
+    border-radius: 9px;
+    outline: none;
+    background: #FAF9FD;
+    color: #302344;
+    font-size: 13px;
+}
+
+/* ROADMAP */
+
+.roadmap {
+    position: relative;
+    margin-left: 15px;
+    padding-left: 35px;
+    border-left: 3px solid #D9C6F3;
+}
+
+.step {
+    position: relative;
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    border: 1px solid #EEE7FA;
+    box-shadow: 0 5px 18px rgba(40,20,70,0.05);
+    transition: 0.3s;
+}
+
+.step:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(50,20,95,0.10);
+}
+
+.step::before {
+    content: "";
+    position: absolute;
+    left: -46px;
+    top: 28px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #7042A7;
+    border: 4px solid #EEE7FA;
+}
+
+.step-number {
+    display: inline-block;
+    background: #EEE7FA;
+    color: #54248D;
+    padding: 5px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.step h3 {
+    color: #32145F;
+    font-size: 18px;
+    margin-bottom: 9px;
+}
+
+.step p {
+    color: #81778F;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.step ul {
+    padding-left: 20px;
+    margin-top: 12px;
+}
+
+.step li {
+    color: #665B76;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+/* TIP BOX */
+
+.tip-box {
+    background: #EEE7FA;
+    padding: 30px;
+    border-radius: 15px;
+    margin-top: 40px;
+}
+
+.tip-box h2 {
+    color: #32145F;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.tip-box p {
+    color: #665B76;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+
+footer {
+    background: #32145F;
+    color: #E9DFF9;
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    margin-top: 45px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .logo img {
+        width: 205px;
+        height: 70px;
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .logo img {
+        width: 200px;
+        height: 68px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .container {
+        padding: 30px 5%;
+    }
+
+    .roadmap {
+        margin-left: 8px;
+        padding-left: 25px;
+    }
+
+    .step::before {
+        left: -36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <img src="images/careergenie-logo.png"
+             alt="CareerGenie Logo">
+    </div>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="career.html">Careers</a>
+        <a href="skills.html">Skills</a>
+        <a href="roadmap.html" class="active">Roadmap</a>
+        <a href="assistant.html">AI Assistant</a>
+        <a href="progress.html">Progress</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>Your Personalized Career Roadmap</h1>
+
+    <p>
+        Plan your learning journey, develop essential skills
+        and take step-by-step actions towards your dream career.
+    </p>
+
+</section>
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+    <div class="section-title">
+        <h2>Build Your Career Journey</h2>
+        <p>Follow these learning stages to move towards your goals.</p>
+    </div>
+
+    <!-- CAREER SELECTOR -->
+
+    <div class="career-box">
+
+        <label for="careerSelect">Choose Your Career Path</label>
+
+        <select id="careerSelect">
+            <option value="uiux">UI/UX Designer</option>
+            <option value="graphic">Graphic Designer</option>
+            <option value="web">Web Developer</option>
+            <option value="data">Data Analyst</option>
+            <option value="digital">Digital Marketer</option>
+            <option value="ai">AI Specialist</option>
+        </select>
+
+    </div>
+
+    <!-- ROADMAP STEPS -->
+
+    <section class="roadmap">
+
+        <div class="step">
+            <span class="step-number">STEP 01</span>
+            <h3>Foundation & Learning</h3>
+            <p>
+                Understand the basics of your selected career
+                and learn the fundamental concepts.
+            </p>
+            <ul>
+                <li>Understand career fundamentals</li>
+                <li>Learn essential terminology</li>
+                <li>Explore beginner learning resources</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <span class="step-number">STEP 02</span>
+            <h3>Develop Essential Skills</h3>
+            <p>
+                Improve your technical and creative skills
+                through structured learning.
+            </p>
+            <ul>
+                <li>Learn relevant professional tools</li>
+                <li>Practice important concepts</li>
+                <li>Develop practical knowledge</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <span class="step-number">STEP 03</span>
+            <h3>Build Real Projects</h3>
+            <p>
+                Apply your knowledge by creating practical
+                projects and solving real-world problems.
+            </p>
+            <ul>
+                <li>Create beginner projects</li>
+                <li>Build an online portfolio</li>
+                <li>Improve your practical experience</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <span class="step-number">STEP 04</span>
+            <h3>Professional Development</h3>
+            <p>
+                Prepare yourself for professional opportunities
+                and improve your communication skills.
+            </p>
+            <ul>
+                <li>Prepare a professional resume</li>
+                <li>Develop communication skills</li>
+                <li>Practice interview questions</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <span class="step-number">STEP 05</span>
+            <h3>Career Opportunities</h3>
+            <p>
+                Start exploring internships, entry-level jobs
+                and professional career opportunities.
+            </p>
+            <ul>
+                <li>Explore internship opportunities</li>
+                <li>Apply for suitable positions</li>
+                <li>Continue learning and growing</li>
+            </ul>
+        </div>
+
+    </section>
+
+    <!-- TIPS -->
+
+    <section class="tip-box">
+
+        <h2>Keep Moving Towards Your Goals!</h2>
+
+        <p>
+            Consistent learning, practical experience and
+            continuous improvement can help you achieve
+            your professional goals. Take one step at a time
+            and build your future with CareerGenie.
+        </p>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 CareerGenie. All Rights Reserved.
+</footer>
+
+</body>
+</html>

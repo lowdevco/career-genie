@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CareerGenie | Student Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f7f5fc;
+    color: #29213a;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(135deg, #32145f, #54269a);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    background: white;
+    color: #54269a;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo h2 {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1150px;
+    margin: 42px auto;
+    padding: 0 25px;
+}
+
+/* PAGE HEADING */
+
+.heading {
+    margin-bottom: 32px;
+}
+
+.heading h1 {
+    color: #32145f;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    line-height: 1.3;
+}
+
+.heading p {
+    color: #777;
+    font-size: 14px;
+    margin-top: 8px;
+    font-weight: 400;
+}
+
+/* PROFILE LAYOUT */
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 5px 25px rgba(50,20,95,0.06);
+}
+
+/* PREMIUM PROFILE SUMMARY CARD */
+
+.profile-summary {
+    text-align: center;
+    height: fit-content;
+    padding: 38px 25px;
+    border: 1px solid #eee7f8;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #ffffff, #faf7ff);
+    box-shadow: 0 8px 30px rgba(50,20,95,0.08);
+    transition: 0.3s;
+}
+
+.profile-summary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(50,20,95,0.12);
+}
+
+.avatar {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #54269a, #32145f);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 42px;
+    font-weight: 800;
+    margin: 0 auto 22px;
+    border: 5px solid #eee5ff;
+    box-shadow: 0 6px 18px rgba(84,38,154,0.18);
+}
+
+.profile-summary h2 {
+    color: #32145f;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.profile-summary p {
+    color: #81758f;
+    font-size: 13px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    background: #eee5ff;
+    color: #54269a;
+    padding: 9px 20px;
+    border-radius: 30px;
+    display: inline-block;
+    font-size: 12px;
+    margin-top: 22px;
+    font-weight: 700;
+    border: 1px solid #e2d4fa;
+}
+
+/* FORM */
+
+.section-title {
+    font-size: 20px;
+    color: #32145f;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full {
+    grid-column: span 2;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #514663;
+    margin-bottom: 9px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e5deef;
+    border-radius: 10px;
+    outline: none;
+    background: #fcfbff;
+    font-size: 13px;
+    color: #333;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #7546bd;
+    box-shadow: 0 0 0 3px rgba(117,70,189,0.08);
+    background: white;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #aaa;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.clear-btn {
+    background: #f0ebf7;
+    color: #54269a;
+}
+
+.clear-btn:hover {
+    background: #e5dcf5;
+}
+
+.save-btn {
+    background: linear-gradient(135deg, #54269a, #32145f);
+    color: white;
+    box-shadow: 0 4px 12px rgba(84,38,154,0.2);
+}
+
+.save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(84,38,154,0.25);
+}
+
+.message {
+    color: #36834b;
+    font-size: 13px;
+    margin-top: 16px;
+    text-align: right;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 750px) {
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: span 1;
+    }
+
+    header {
+        padding: 15px 5%;
+    }
+
+    .logo h2 {
+        font-size: 19px;
+    }
+
+    .heading h1 {
+        font-size: 28px;
+    }
+
+    .container {
+        margin: 30px auto;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        <div class="logo-icon">G</div>
+        <h2>CareerGenie</h2>
+    </div>
+
+    <a href="dashboard.html">← Back to Dashboard</a>
+
+</header>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Student Profile</h1>
+        <p>Manage your personal information and academic details.</p>
+    </div>
+
+
+    <div class="profile-layout">
+
+
+        <!-- PREMIUM PROFILE CARD -->
+
+        <div class="card profile-summary">
+
+            <div class="avatar" id="avatar">S</div>
+
+            <h2 id="displayName">Student Name</h2>
+
+            <p id="displayCourse">Your Course</p>
+
+            <div class="status">Student Account</div>
+
+        </div>
+
+
+        <!-- PROFILE FORM -->
+
+        <div class="card">
+
+            <h3 class="section-title">Personal Information</h3>
+
+            <form id="profileForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="name"
+                        placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="email"
+                        placeholder="Enter your email">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="phone"
+                        placeholder="Enter phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="location"
+                        placeholder="Enter your location">
+                    </div>
+
+                    <div class="form-group">
+                        <label>College Name</label>
+                        <input type="text" id="college"
+                        placeholder="Enter college name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Course</label>
+                        <input type="text" id="course"
+                        placeholder="Enter your course">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Academic Year</label>
+                        <select id="year">
+                            <option value="">Select Year</option>
+                            <option>First Year</option>
+                            <option>Second Year</option>
+                            <option>Third Year</option>
+                            <option>Final Year</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Stream</label>
+                        <input type="text" id="stream"
+                        placeholder="Enter your stream">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Career Interest</label>
+                        <input type="text" id="career"
+                        placeholder="e.g. UI/UX Designer">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Career Goal</label>
+                        <input type="text" id="goal"
+                        placeholder="Enter your career goal">
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Skills</label>
+                        <textarea id="skills"
+                        placeholder="Enter your skills"></textarea>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Interests</label>
+                        <textarea id="interests"
+                        placeholder="Enter your interests"></textarea>
+                    </div>
+
+                </div>
+
+
+                <div class="buttons">
+
+                    <button type="button"
+                    class="clear-btn"
+                    onclick="clearProfile()">
+                        Clear
+                    </button>
+
+                    <button type="submit" class="save-btn">
+                        Save Profile
+                    </button>
+
+                </div>
+
+                <p class="message" id="message"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const fields = [
+    "name",
+    "email",
+    "phone",
+    "location",
+    "college",
+    "course",
+    "year",
+    "stream",
+    "career",
+    "goal",
+    "skills",
+    "interests"
+];
+
+
+function updateSummary() {
+
+    const name = document.getElementById("name").value;
+    const course = document.getElementById("course").value;
+
+    document.getElementById("displayName").textContent =
+        name || "Student Name";
+
+    document.getElementById("displayCourse").textContent =
+        course || "Your Course";
+
+    document.getElementById("avatar").textContent =
+        name ? name.trim().charAt(0).toUpperCase() : "S";
+}
+
+
+function loadProfile() {
+
+    fields.forEach(field => {
+
+        document.getElementById(field).value =
+            localStorage.getItem("cg_" + field) || "";
+
+    });
+
+    updateSummary();
+}
+
+
+document.getElementById("profileForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    fields.forEach(field => {
+
+        localStorage.setItem(
+            "cg_" + field,
+            document.getElementById(field).value.trim()
+        );
+
+    });
+
+    updateSummary();
+
+    document.getElementById("message").textContent =
+        "✓ Profile saved successfully!";
+
+});
+
+
+function clearProfile() {
+
+    if (confirm("Are you sure you want to clear your profile?")) {
+
+        fields.forEach(field => {
+
+            localStorage.removeItem("cg_" + field);
+
+            document.getElementById(field).value = "";
+
+        });
+
+        updateSummary();
+
+        document.getElementById("message").textContent =
+            "Profile cleared successfully.";
+
+    }
+
+}
+
+
+fields.forEach(field => {
+
+    document.getElementById(field)
+    .addEventListener("input", updateSummary);
+
+});
+
+
+loadProfile();
+
+</script>
+
+</body>
+</html>
