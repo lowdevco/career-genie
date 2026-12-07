@@ -293,14 +293,14 @@ footer {
     </div>
 
     <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="career.html">Careers</a>
-        <a href="skills.html">Skills</a>
-        <a href="roadmap.html" class="active">Roadmap</a>
-        <a href="assistant.html">AI Assistant</a>
-        <a href="progress.html">Progress</a>
-        <a href="profile.html">Profile</a>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'Dashboard' %}">Dashboard</a>
+        <a href="{% url 'Career' %}">Career</a>
+        <a href="{% url 'Skills' %}">Skills</a>
+        <a href="{% url 'Roadmap' %}"class="active">Roadmap</a>
+        <a href="{% url 'AI Assistant' %}">AI Assistant</a>
+        <a href="{% url 'Progress' %}">Progress</a>
+        <a href="{% url 'Profile' %}">Profile</a>
     </nav>
 
 </header>

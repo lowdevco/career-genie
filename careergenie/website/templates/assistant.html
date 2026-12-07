@@ -304,6 +304,7 @@ footer {
     }
 }
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
@@ -318,14 +319,14 @@ footer {
     </div>
 
     <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="career.html">Careers</a>
-        <a href="skills.html">Skills</a>
-        <a href="roadmap.html">Roadmap</a>
-        <a href="assistant.html" class="active">AI Assistant</a>
-        <a href="progress.html">Progress</a>
-        <a href="profile.html">Profile</a>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'Dashboard' %}">Dashboard</a>
+        <a href="{% url 'Career' %}">Career</a>
+        <a href="{% url 'Skills' %}">Skills</a>
+        <a href="{% url 'Roadmap' %}">Roadmap</a>
+        <a href="{% url 'AI Assistant' %}">AI Assistant</a>
+        <a href="{% url 'Progress' %}">Progress</a>
+        <a href="{% url 'Profile' %}">Profile</a>
     </nav>
 
 </header>
@@ -351,7 +352,7 @@ footer {
 
         <div class="chat-header">
 
-            <div class="bot-icon">🤖</div>
+            <div class="bot-icon"><i class="fa-solid fa-robot"></i></div>
 
             <div>
                 <h2>CareerGenie Assistant</h2>
@@ -363,7 +364,7 @@ footer {
         <div class="chat-area" id="chatArea">
 
             <div class="message bot-message">
-                Hello! Welcome to CareerGenie. 👋
+                Hello! Welcome to CareerGenie.
                 <br>
                 I can help you explore careers, understand
                 professional skills and plan your learning journey.

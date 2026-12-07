@@ -313,6 +313,7 @@ footer {
     }
 }
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
@@ -327,14 +328,14 @@ footer {
     </div>
 
     <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="career.html">Careers</a>
-        <a href="skills.html">Skills</a>
-        <a href="roadmap.html">Roadmap</a>
-        <a href="assistant.html">AI Assistant</a>
-        <a href="progress.html" class="active">Progress</a>
-        <a href="profile.html">Profile</a>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'Dashboard' %}">Dashboard</a>
+        <a href="{% url 'Career' %}">Career</a>
+        <a href="{% url 'Skills' %}">Skills</a>
+        <a href="{% url 'Roadmap' %}">Roadmap</a>
+        <a href="{% url 'AI Assistant' %}">AI Assistant</a>
+        <a href="{% url 'Progress' %}" class="active">Progress</a>
+        <a href="{% url 'Profile' %}">Profile</a>
     </nav>
 
 </header>
@@ -366,19 +367,19 @@ footer {
     <section class="summary-grid">
 
         <div class="summary-card">
-            <span>📚</span>
+            <span><i class="fa-solid fa-book-open"></i></span>
             <h3>Total Learning Tasks</h3>
             <h2 id="totalTasks">6</h2>
         </div>
 
         <div class="summary-card">
-            <span>✅</span>
+            <span><i class="fa-solid fa-circle-check"></i></span>
             <h3>Completed Tasks</h3>
             <h2 id="completedTasks">0</h2>
         </div>
 
         <div class="summary-card">
-            <span>🎯</span>
+            <span><i class="fa-solid fa-bullseye"></i></span>
             <h3>Overall Progress</h3>
             <h2 id="overallProgress">0%</h2>
         </div>

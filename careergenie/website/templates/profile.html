@@ -322,7 +322,7 @@ button {
         <h2>CareerGenie</h2>
     </div>
 
-    <a href="dashboard.html">← Back to Dashboard</a>
+    <a href="{% url 'Dashboard' %}">← Back to Dashboard</a>
 
 </header>
 
@@ -536,7 +536,7 @@ document.getElementById("profileForm")
     updateSummary();
 
     document.getElementById("message").textContent =
-        "✓ Profile saved successfully!";
+        "Profile saved successfully!";
 
 });
 

@@ -251,6 +251,7 @@ footer {
     }
 }
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
@@ -265,14 +266,14 @@ footer {
     </div>
 
     <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="dashboard.html" class="active">Dashboard</a>
-        <a href="career.html">Careers</a>
-        <a href="skills.html">Skills</a>
-        <a href="roadmap.html">Roadmap</a>
-        <a href="assistant.html">AI Assistant</a>
-        <a href="progress.html">Progress</a>
-        <a href="profile.html">Profile</a>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'Dashboard' %}" class="active">Dashboard</a>
+        <a href="{% url 'Career' %}">Career</a>
+        <a href="{% url 'Skills' %}">Skills</a>
+        <a href="{% url 'Roadmap' %}">Roadmap</a>
+        <a href="{% url 'AI Assistant' %}">AI Assistant</a>
+        <a href="{% url 'Progress' %}">Progress</a>
+        <a href="{% url 'Profile' %}">Profile</a>
     </nav>
 
 </header>
@@ -309,7 +310,7 @@ footer {
             <!-- CAREER -->
 
             <div class="card">
-                <div class="card-icon">🎯</div>
+                <div class="card-icon"><i class="fa-solid fa-bullseye"></i></div>
 
                 <h3>Explore Careers</h3>
 
@@ -324,7 +325,7 @@ footer {
             <!-- SKILLS -->
 
             <div class="card">
-                <div class="card-icon">💡</div>
+                <div class="card-icon"><i class="fa-solid fa-lightbulb"></i></div>
 
                 <h3>Skill Gap Analysis</h3>
 
@@ -339,7 +340,7 @@ footer {
             <!-- ROADMAP -->
 
             <div class="card">
-                <div class="card-icon">🗺️</div>
+                <div class="card-icon"><i class="fa-solid fa-map"></i></div>
 
                 <h3>Career Roadmap</h3>
 
@@ -354,7 +355,7 @@ footer {
             <!-- AI ASSISTANT -->
 
             <div class="card">
-                <div class="card-icon">🤖</div>
+                <div class="card-icon"><i class="fa-solid fa-robot"></i></div>
 
                 <h3>AI Assistant</h3>
 
@@ -369,7 +370,7 @@ footer {
             <!-- PROGRESS -->
 
             <div class="card">
-                <div class="card-icon">📊</div>
+                <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
 
                 <h3>Progress Tracking</h3>
 
@@ -384,7 +385,7 @@ footer {
             <!-- PROFILE -->
 
             <div class="card">
-                <div class="card-icon">👤</div>
+                <div class="card-icon"><i class="fa-solid fa-user"></i></div>
 
                 <h3>My Profile</h3>
 

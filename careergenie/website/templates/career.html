@@ -241,6 +241,7 @@ footer {
     }
 }
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
@@ -255,14 +256,14 @@ footer {
     </div>
 
     <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="career.html" class="active">Careers</a>
-        <a href="skills.html">Skills</a>
-        <a href="roadmap.html">Roadmap</a>
-        <a href="assistant.html">AI Assistant</a>
-        <a href="progress.html">Progress</a>
-        <a href="profile.html">Profile</a>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'Dashboard' %}">Dashboard</a>
+        <a href="{% url 'Career' %}" class="active">Career</a>
+        <a href="{% url 'Skills' %}">Skills</a>
+        <a href="{% url 'Roadmap' %}">Roadmap</a>
+        <a href="{% url 'AI Assistant' %}">AI Assistant</a>
+        <a href="{% url 'Progress' %}">Progress</a>
+        <a href="{% url 'Profile' %}">Profile</a>
     </nav>
 
 </header>
@@ -298,7 +299,7 @@ footer {
     <div class="career-grid">
 
         <div class="career-card">
-            <div class="icon">🎨</div>
+            <div class="icon"><i class="fa-solid fa-palette"></i></div>
             <h3>Graphic Designer</h3>
             <p>
                 Create visual content, digital designs,
@@ -308,7 +309,7 @@ footer {
         </div>
 
         <div class="career-card">
-            <div class="icon">💻</div>
+            <div class="icon"><i class="fa-solid fa-laptop-code"></i></div>
             <h3>Web Developer</h3>
             <p>
                 Build websites and web applications
@@ -318,7 +319,7 @@ footer {
         </div>
 
         <div class="career-card">
-            <div class="icon">✨</div>
+            <div class="icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
             <h3>UI/UX Designer</h3>
             <p>
                 Design user-friendly digital experiences
@@ -328,7 +329,7 @@ footer {
         </div>
 
         <div class="career-card">
-            <div class="icon">📊</div>
+            <div class="icon"><i class="fa-solid fa-chart-column"></i></div>
             <h3>Data Analyst</h3>
             <p>
                 Analyze information, discover patterns
@@ -338,7 +339,7 @@ footer {
         </div>
 
         <div class="career-card">
-            <div class="icon">📱</div>
+            <div class="icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
             <h3>Digital Marketer</h3>
             <p>
                 Promote products and services through
@@ -348,7 +349,7 @@ footer {
         </div>
 
         <div class="career-card">
-            <div class="icon">🤖</div>
+            <div class="icon"><i class="fa-solid fa-robot"></i></div>
             <h3>AI Specialist</h3>
             <p>
                 Work with artificial intelligence
