@@ -73,6 +73,14 @@ def index(request):
     return render(request, 'index.html')
 
 
+def about(request):
+    return render(request, 'about.html')
+
+
+def features(request):
+    return render(request, 'features.html')
+
+
 
 
 # Dashboard Views

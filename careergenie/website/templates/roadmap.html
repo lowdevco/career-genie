@@ -2,446 +2,1076 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerGenie | Career Roadmap</title>
 
-<title>CareerGenie | Career Roadmap</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
+        html {
+            scroll-behavior: smooth;
+        }
 
-body {
-    background: #F7F5FC;
-    color: #302344;
-}
+        body {
+            background: #faf8ff;
+            color: #32145f;
+            overflow-x: hidden;
+        }
 
-/* NAVBAR */
+        /* STICKY WHITE NAVBAR */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            min-height: 82px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            padding: 10px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 1px solid #eee7fa;
+            box-shadow: 0 4px 20px rgba(50, 20, 95, 0.06);
+        }
 
-.navbar {
-    background: #32145F;
-    padding: 12px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    box-shadow: 0 4px 15px rgba(35,15,65,0.15);
-}
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
 
-.logo img {
-    width: 220px;
-    height: 75px;
-    object-fit: contain;
-    display: block;
-}
+        .logo img {
+            width: 180px;
+            height: 60px;
+            object-fit: contain;
+            display: block;
+        }
 
-.nav-links {
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-}
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
 
-.nav-links a {
-    color: white;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 500;
-}
+        .nav-links a {
+            color: #32145f;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
 
-.nav-links a:hover,
-.nav-links a.active {
-    color: #D9C2FF;
-}
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            height: 2px;
+            background: #8b43d4;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
 
-/* HERO */
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #8b43d4;
+        }
 
-.hero {
-    background: linear-gradient(120deg, #32145F, #7042A7);
-    padding: 55px 7%;
-    text-align: center;
-    color: white;
-}
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
 
-.hero h1 {
-    font-size: 32px;
-    margin-bottom: 12px;
-}
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 75px 20px 65px;
+            background: radial-gradient(circle at top center, #efe4ff 0%, #f8f4ff 48%, #ffffff 100%);
+            border-bottom: 1px solid #efe8fb;
+        }
 
-.hero p {
-    font-size: 14px;
-    color: #E9DFF9;
-    line-height: 1.8;
-}
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            color: #6424a5;
+            border: 1px solid #e4d4fa;
+            padding: 7px 18px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(50, 20, 95, 0.05);
+        }
 
-/* MAIN */
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            color: #32145f;
+            line-height: 1.2;
+            margin-bottom: 14px;
+            letter-spacing: -0.4px;
+        }
 
-.container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 45px 6%;
-}
+        .hero h1 span {
+            background: linear-gradient(135deg, #8b43d4, #4c1d95);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-.section-title {
-    text-align: center;
-    margin-bottom: 35px;
-}
+        .hero p {
+            color: #64537c;
+            font-size: 15px;
+            line-height: 1.85;
+            max-width: 660px;
+            margin: 0 auto;
+        }
 
-.section-title h2 {
-    color: #32145F;
-    font-size: 25px;
-    margin-bottom: 8px;
-}
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 52px 6% 80px;
+        }
 
-.section-title p {
-    color: #81778F;
-    font-size: 13px;
-}
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #8b43d4;
+            margin-bottom: 8px;
+        }
 
-/* CAREER SELECTOR */
+        .section-title {
+            text-align: center;
+            margin-bottom: 36px;
+        }
 
-.career-box {
-    background: white;
-    padding: 25px;
-    border-radius: 15px;
-    border: 1px solid #EEE7FA;
-    margin-bottom: 35px;
-    box-shadow: 0 5px 18px rgba(40,20,70,0.05);
-}
+        .section-title h2 {
+            color: #32145f;
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
 
-.career-box label {
-    display: block;
-    color: #32145F;
-    font-weight: 600;
-    font-size: 14px;
-    margin-bottom: 12px;
-}
+        .section-title p {
+            color: #6e5f85;
+            font-size: 14.5px;
+        }
 
-.career-box select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #DCCFEE;
-    border-radius: 9px;
-    outline: none;
-    background: #FAF9FD;
-    color: #302344;
-    font-size: 13px;
-}
+        /* CAREER INPUT BOX */
+        .career-box {
+            background: #ffffff;
+            padding: 30px 32px;
+            border-radius: 20px;
+            border: 1px solid #ece3fa;
+            border-top: 4px solid #8b43d4;
+            margin-bottom: 36px;
+            box-shadow: 0 12px 32px rgba(50, 20, 95, 0.06);
+        }
 
-/* ROADMAP */
+        .career-box-label {
+            margin-bottom: 16px;
+        }
 
-.roadmap {
-    position: relative;
-    margin-left: 15px;
-    padding-left: 35px;
-    border-left: 3px solid #D9C6F3;
-}
+        .career-box-label label {
+            display: block;
+            color: #32145f;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
 
-.step {
-    position: relative;
-    background: white;
-    padding: 25px;
-    border-radius: 14px;
-    margin-bottom: 25px;
-    border: 1px solid #EEE7FA;
-    box-shadow: 0 5px 18px rgba(40,20,70,0.05);
-    transition: 0.3s;
-}
+        .career-box-label span {
+            font-size: 13px;
+            color: #7d6e94;
+        }
 
-.step:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 22px rgba(50,20,95,0.10);
-}
+        .career-form {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
 
-.step::before {
-    content: "";
-    position: absolute;
-    left: -46px;
-    top: 28px;
-    width: 19px;
-    height: 19px;
-    border-radius: 50%;
-    background: #7042A7;
-    border: 4px solid #EEE7FA;
-}
+        .career-input-wrap {
+            position: relative;
+            flex: 1 1 320px;
+        }
 
-.step-number {
-    display: inline-block;
-    background: #EEE7FA;
-    color: #54248D;
-    padding: 5px 13px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 600;
-    margin-bottom: 12px;
-}
+        .career-input-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8b43d4;
+            font-size: 15px;
+            pointer-events: none;
+        }
 
-.step h3 {
-    color: #32145F;
-    font-size: 18px;
-    margin-bottom: 9px;
-}
+        .career-form input[type="text"] {
+            width: 100%;
+            padding: 14px 18px 14px 44px;
+            border: 1.5px solid #e3d8f5;
+            border-radius: 14px;
+            outline: none;
+            background: #faf8ff;
+            color: #32145f;
+            font-size: 14px;
+            font-weight: 500;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
 
-.step p {
-    color: #81778F;
-    font-size: 13px;
-    line-height: 1.8;
-}
+        .career-form input[type="text"]::placeholder {
+            color: #9a8cb0;
+            font-weight: 400;
+        }
 
-.step ul {
-    padding-left: 20px;
-    margin-top: 12px;
-}
+        .career-form input[type="text"]:focus {
+            background: #ffffff;
+            border-color: #8b43d4;
+            box-shadow: 0 0 0 4px rgba(139, 67, 212, 0.12);
+        }
 
-.step li {
-    color: #665B76;
-    font-size: 12px;
-    margin-bottom: 7px;
-}
+        .generate-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #8b43d4, #32145f);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(100, 36, 165, 0.24);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            white-space: nowrap;
+        }
 
-/* TIP BOX */
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(100, 36, 165, 0.34);
+        }
 
-.tip-box {
-    background: #EEE7FA;
-    padding: 30px;
-    border-radius: 15px;
-    margin-top: 40px;
-}
+        .input-error {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            font-size: 13px;
+            font-weight: 500;
+        }
 
-.tip-box h2 {
-    color: #32145F;
-    font-size: 21px;
-    margin-bottom: 10px;
-}
+        /* ACTIVE ROADMAP HEADER */
+        .roadmap-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+            padding: 18px 24px;
+            background: #f5effe;
+            border: 1px solid #e4d4fa;
+            border-radius: 16px;
+        }
 
-.tip-box p {
-    color: #665B76;
-    font-size: 13px;
-    line-height: 1.9;
-}
+        .roadmap-banner h3 {
+            color: #32145f;
+            font-size: 18px;
+            font-weight: 700;
+        }
 
-/* FOOTER */
+        .roadmap-banner h3 span {
+            color: #8b43d4;
+        }
 
-footer {
-    background: #32145F;
-    color: #E9DFF9;
-    text-align: center;
-    padding: 20px;
-    font-size: 12px;
-    margin-top: 45px;
-}
+        .roadmap-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #ffffff;
+            color: #6424a5;
+            border: 1px solid #e2d3f8;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
 
-/* RESPONSIVE */
+        /* EMPTY / INITIAL PROMPT */
+        .roadmap-placeholder {
+            text-align: center;
+            padding: 54px 28px;
+            background: #ffffff;
+            border: 1.5px dashed #dac8f7;
+            border-radius: 20px;
+            color: #6e5f85;
+        }
 
-@media(max-width: 900px) {
-    .logo img {
-        width: 205px;
-        height: 70px;
-    }
-}
+        .roadmap-placeholder i {
+            font-size: 36px;
+            color: #8b43d4;
+            margin-bottom: 14px;
+            display: block;
+        }
 
-@media(max-width: 600px) {
-    .navbar {
-        justify-content: center;
-    }
+        .roadmap-placeholder h3 {
+            color: #32145f;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
 
-    .logo img {
-        width: 200px;
-        height: 68px;
-    }
+        .roadmap-placeholder p {
+            font-size: 14px;
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.75;
+        }
 
-    .nav-links {
-        justify-content: center;
-        gap: 13px;
-    }
+        /* ROADMAP TIMELINE */
+        .roadmap {
+            display: none;
+            position: relative;
+            margin-left: 18px;
+            padding-left: 42px;
+            border-left: 3px solid #e2d1fa;
+        }
 
-    .hero h1 {
-        font-size: 25px;
-    }
+        .step {
+            position: relative;
+            background: #ffffff;
+            padding: 30px 32px;
+            border-radius: 20px;
+            margin-bottom: 28px;
+            border: 1px solid #ece3fa;
+            box-shadow: 0 8px 24px rgba(50, 20, 95, 0.05);
+            animation: fadeIn 0.35s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
 
-    .container {
-        padding: 30px 5%;
-    }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-    .roadmap {
-        margin-left: 8px;
-        padding-left: 25px;
-    }
+        .step:last-child {
+            margin-bottom: 0;
+        }
 
-    .step::before {
-        left: -36px;
-    }
-}
-</style>
+        .step:hover {
+            transform: translateY(-5px);
+            border-color: #d4b8f8;
+            box-shadow: 0 16px 34px rgba(50, 20, 95, 0.1);
+        }
+
+        .step::before {
+            content: "";
+            position: absolute;
+            left: -55px;
+            top: 32px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b43d4, #32145f);
+            border: 4px solid #efe4ff;
+            box-shadow: 0 4px 12px rgba(100, 36, 165, 0.25);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f3ebff;
+            color: #6424a5;
+            border: 1px solid #e2d3f8;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+        }
+
+        .step-duration {
+            font-size: 12px;
+            font-weight: 600;
+            color: #7d6e94;
+        }
+
+        .step h3 {
+            color: #32145f;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .step p {
+            color: #6c5e82;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .step ul {
+            list-style: none;
+            padding-left: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px 18px;
+        }
+
+        .step li {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            color: #4f4165;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .step li i {
+            color: #8b43d4;
+            font-size: 14px;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        /* TIP BOX */
+        .tip-box {
+            margin-top: 52px;
+            background: linear-gradient(135deg, #f3ebff 0%, #ffffff 100%);
+            border: 1px solid #e6d8fa;
+            padding: 34px 36px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            box-shadow: 0 8px 24px rgba(50, 20, 95, 0.05);
+        }
+
+        .tip-icon {
+            width: 60px;
+            height: 60px;
+            min-width: 60px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #8b43d4, #32145f);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 8px 18px rgba(100, 36, 165, 0.22);
+        }
+
+        .tip-box h2 {
+            color: #32145f;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .tip-box p {
+            color: #665b76;
+            font-size: 13.8px;
+            line-height: 1.85;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .nav-links {
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                justify-content: center;
+                padding: 14px 5%;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .hero {
+                padding: 55px 20px 45px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .container {
+                padding: 35px 5% 60px;
+            }
+
+            .career-box {
+                padding: 22px 20px;
+            }
+
+            .generate-btn {
+                width: 100%;
+            }
+
+            .roadmap {
+                margin-left: 8px;
+                padding-left: 26px;
+            }
+
+            .step {
+                padding: 24px 20px;
+            }
+
+            .step::before {
+                left: -39px;
+            }
+
+            .tip-box {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 26px 22px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- NAVBAR -->
+    <!-- STICKY WHITE NAVBAR -->
+    <header class="navbar">
+        <a href="{% url 'home' %}" class="logo">
+            <img src="{% static 'images/careergenie-logo.png' %}" alt="CareerGenie Logo">
+        </a>
 
-<header class="navbar">
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'Dashboard' %}">Dashboard</a>
+            <a href="{% url 'Career' %}">Career</a>
+            <a href="{% url 'Skills' %}">Skills</a>
+            <a href="{% url 'Roadmap' %}" class="active">Roadmap</a>
+            <a href="{% url 'AI Assistant' %}">AI Assistant</a>
+            <a href="{% url 'Progress' %}">Progress</a>
+            <a href="{% url 'Profile' %}">Profile</a>
+        </nav>
+    </header>
 
-    <div class="logo">
-        <img src="{% static 'images/careergenie-logo.png' %}"
-             alt="CareerGenie Logo">
-    </div>
-
-    <nav class="nav-links">
-        <a href="{% url 'home' %}">Home</a>
-        <a href="{% url 'Dashboard' %}">Dashboard</a>
-        <a href="{% url 'Career' %}">Career</a>
-        <a href="{% url 'Skills' %}">Skills</a>
-        <a href="{% url 'Roadmap' %}"class="active">Roadmap</a>
-        <a href="{% url 'AI Assistant' %}">AI Assistant</a>
-        <a href="{% url 'Progress' %}">Progress</a>
-        <a href="{% url 'Profile' %}">Profile</a>
-    </nav>
-
-</header>
-
-<!-- HERO -->
-
-<section class="hero">
-
-    <h1>Your Personalized Career Roadmap</h1>
-
-    <p>
-        Plan your learning journey, develop essential skills
-        and take step-by-step actions towards your dream career.
-    </p>
-
-</section>
-
-<!-- MAIN CONTENT -->
-
-<main class="container">
-
-    <div class="section-title">
-        <h2>Build Your Career Journey</h2>
-        <p>Follow these learning stages to move towards your goals.</p>
-    </div>
-
-    <!-- CAREER SELECTOR -->
-
-    <div class="career-box">
-
-        <label for="careerSelect">Choose Your Career Path</label>
-
-        <select id="careerSelect">
-            <option value="uiux">UI/UX Designer</option>
-            <option value="graphic">Graphic Designer</option>
-            <option value="web">Web Developer</option>
-            <option value="data">Data Analyst</option>
-            <option value="digital">Digital Marketer</option>
-            <option value="ai">AI Specialist</option>
-        </select>
-
-    </div>
-
-    <!-- ROADMAP STEPS -->
-
-    <section class="roadmap">
-
-        <div class="step">
-            <span class="step-number">STEP 01</span>
-            <h3>Foundation & Learning</h3>
-            <p>
-                Understand the basics of your selected career
-                and learn the fundamental concepts.
-            </p>
-            <ul>
-                <li>Understand career fundamentals</li>
-                <li>Learn essential terminology</li>
-                <li>Explore beginner learning resources</li>
-            </ul>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-badge">
+            <i class="fa-solid fa-route"></i> Step-by-Step Guide
         </div>
-
-        <div class="step">
-            <span class="step-number">STEP 02</span>
-            <h3>Develop Essential Skills</h3>
-            <p>
-                Improve your technical and creative skills
-                through structured learning.
-            </p>
-            <ul>
-                <li>Learn relevant professional tools</li>
-                <li>Practice important concepts</li>
-                <li>Develop practical knowledge</li>
-            </ul>
-        </div>
-
-        <div class="step">
-            <span class="step-number">STEP 03</span>
-            <h3>Build Real Projects</h3>
-            <p>
-                Apply your knowledge by creating practical
-                projects and solving real-world problems.
-            </p>
-            <ul>
-                <li>Create beginner projects</li>
-                <li>Build an online portfolio</li>
-                <li>Improve your practical experience</li>
-            </ul>
-        </div>
-
-        <div class="step">
-            <span class="step-number">STEP 04</span>
-            <h3>Professional Development</h3>
-            <p>
-                Prepare yourself for professional opportunities
-                and improve your communication skills.
-            </p>
-            <ul>
-                <li>Prepare a professional resume</li>
-                <li>Develop communication skills</li>
-                <li>Practice interview questions</li>
-            </ul>
-        </div>
-
-        <div class="step">
-            <span class="step-number">STEP 05</span>
-            <h3>Career Opportunities</h3>
-            <p>
-                Start exploring internships, entry-level jobs
-                and professional career opportunities.
-            </p>
-            <ul>
-                <li>Explore internship opportunities</li>
-                <li>Apply for suitable positions</li>
-                <li>Continue learning and growing</li>
-            </ul>
-        </div>
-
-    </section>
-
-    <!-- TIPS -->
-
-    <section class="tip-box">
-
-        <h2>Keep Moving Towards Your Goals!</h2>
-
+        <h1>Your Personalized <span>Career Roadmap</span></h1>
         <p>
-            Consistent learning, practical experience and
-            continuous improvement can help you achieve
-            your professional goals. Take one step at a time
-            and build your future with CareerGenie.
+            Plan your learning journey, develop essential skills, and take
+            structured step-by-step actions toward your dream career.
         </p>
-
     </section>
 
-</main>
+    <!-- MAIN CONTENT -->
+    <main class="container">
+        <div class="section-title">
+            <span class="section-eyebrow">Structured Learning Path</span>
+            <h2>Build Your Career Journey</h2>
+            <p>Enter any career goal below to generate a personalized step-by-step learning roadmap.</p>
+        </div>
 
-<!-- FOOTER -->
+        <!-- CAREER INPUT -->
+        <div class="career-box">
+            <div class="career-box-label">
+                <label for="careerInput">Choose Your Career Path</label>
+                <span>Type your desired career (e.g., Web Developer, UI/UX Designer, Data Analyst, Cybersecurity Analyst, Product Manager).</span>
+            </div>
 
-<footer>
-    © 2026 CareerGenie. All Rights Reserved.
-</footer>
+            <form class="career-form" id="roadmapForm">
+                <div class="career-input-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                        type="text"
+                        id="careerInput"
+                        placeholder="Enter your desired career path..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <button type="submit" class="generate-btn">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    Generate Roadmap
+                </button>
+            </form>
+
+            <div class="input-error" id="inputError">
+                Please enter a career path to generate your roadmap.
+            </div>
+        </div>
+
+        <!-- ACTIVE ROADMAP HEADER -->
+        <div class="roadmap-banner" id="roadmapBanner">
+            <h3>Career Roadmap for: <span id="roadmapCareerName"></span></h3>
+            <span class="roadmap-tag"><i class="fa-solid fa-layer-group"></i> 5 Structured Stages</span>
+        </div>
+
+        <!-- INITIAL PLACEHOLDER -->
+        <div class="roadmap-placeholder" id="roadmapPlaceholder">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <h3>Ready to Map Your Future?</h3>
+            <p>
+                Enter your target career in the field above and click
+                <strong>Generate Roadmap</strong> to view your customized learning stages,
+                timelines, and key milestones.
+            </p>
+        </div>
+
+        <!-- ROADMAP STEPS -->
+        <section class="roadmap" id="roadmapContainer"></section>
+
+        <!-- TIPS -->
+        <section class="tip-box">
+            <div class="tip-icon">
+                <i class="fa-solid fa-flag-checkered"></i>
+            </div>
+            <div>
+                <h2>Keep Moving Toward Your Goals!</h2>
+                <p>
+                    Consistent learning, practical experience, and continuous
+                    improvement can help you achieve your professional goals.
+                    Take one step at a time and build your future with CareerGenie.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    {% include 'footer.html' %}
+
+    <script>
+        const ROADMAP_LIBRARY = [
+            {
+                name: "UI/UX Designer",
+                keywords: ["ui/ux", "ui ux", "ux", "ui", "user experience", "user interface", "product designer"],
+                steps: [
+                    {
+                        title: "Design Foundations & UX Principles",
+                        duration: "Weeks 1 – 3",
+                        desc: "Learn core user-centered design principles, visual hierarchy, color theory, and usability basics.",
+                        items: ["Understand UX vs. UI design", "Learn typography & layout fundamentals", "Study accessibility & responsive design"]
+                    },
+                    {
+                        title: "Master Design Tools (Figma)",
+                        duration: "Weeks 4 – 7",
+                        desc: "Build fluency in industry-standard wireframing, prototyping, and design system tools.",
+                        items: ["Create wireframes and user flows", "Build interactive prototypes in Figma", "Design reusable component libraries"]
+                    },
+                    {
+                        title: "User Research & Real Projects",
+                        duration: "Weeks 8 – 12",
+                        desc: "Apply your skills to solve real user problems and document your design process.",
+                        items: ["Conduct user interviews and usability tests", "Redesign an existing app or website", "Write 2–3 detailed UX case studies"]
+                    },
+                    {
+                        title: "Portfolio & Professional Readiness",
+                        duration: "Weeks 13 – 15",
+                        desc: "Showcase your thinking and prepare to present your work clearly to hiring teams.",
+                        items: ["Publish an online portfolio (Behance / personal site)", "Prepare a clean, ATS-friendly resume", "Practice portfolio walkthroughs and critiques"]
+                    },
+                    {
+                        title: "Internships & Career Launch",
+                        duration: "Week 16+",
+                        desc: "Start applying for UI/UX internships, freelance projects, and junior designer roles.",
+                        items: ["Apply for UI/UX internships and entry-level roles", "Network with designers on LinkedIn", "Keep refining your portfolio with feedback"]
+                    }
+                ]
+            },
+            {
+                name: "Graphic Designer",
+                keywords: ["graphic", "visual designer", "branding", "illustrator", "photoshop"],
+                steps: [
+                    {
+                        title: "Visual Design Fundamentals",
+                        duration: "Weeks 1 – 3",
+                        desc: "Build a strong eye for composition, color harmony, typography, and brand identity.",
+                        items: ["Learn color theory and contrast", "Study font pairing and hierarchy", "Understand print vs. digital formats"]
+                    },
+                    {
+                        title: "Master Creative Software",
+                        duration: "Weeks 4 – 8",
+                        desc: "Gain hands-on proficiency in essential graphic design tools.",
+                        items: ["Learn Adobe Photoshop for photo editing", "Master Adobe Illustrator for vector art", "Explore Canva or InDesign for layouts"]
+                    },
+                    {
+                        title: "Build a Diverse Project Collection",
+                        duration: "Weeks 9 – 12",
+                        desc: "Create real-world branding and marketing assets to prove your range.",
+                        items: ["Design a complete brand identity & logo", "Create social media and poster campaigns", "Build packaging or brochure mockups"]
+                    },
+                    {
+                        title: "Portfolio & Client Communication",
+                        duration: "Weeks 13 – 15",
+                        desc: "Organize your best visuals and learn how to pitch and present creative concepts.",
+                        items: ["Curate a polished Behance or Dribbble portfolio", "Craft a graphic design resume", "Practice explaining design choices"]
+                    },
+                    {
+                        title: "Freelancing & Design Roles",
+                        duration: "Week 16+",
+                        desc: "Launch your career through agencies, in-house teams, or freelance projects.",
+                        items: ["Apply for graphic design internships", "Take on small freelance branding projects", "Stay updated on current visual trends"]
+                    }
+                ]
+            },
+            {
+                name: "Web Developer",
+                keywords: ["web", "frontend", "front-end", "backend", "back-end", "full stack", "fullstack", "django", "react"],
+                steps: [
+                    {
+                        title: "HTML, CSS & Web Basics",
+                        duration: "Weeks 1 – 3",
+                        desc: "Understand how the web works and build clean, responsive static pages.",
+                        items: ["Write semantic HTML5 markup", "Master Flexbox, Grid, and responsive CSS", "Learn Git and GitHub basics"]
+                    },
+                    {
+                        title: "JavaScript & Frontend Interactivity",
+                        duration: "Weeks 4 – 8",
+                        desc: "Add dynamic behavior to websites and learn modern frontend development.",
+                        items: ["Master core JavaScript (ES6+, DOM, APIs)", "Build interactive UI components", "Explore a framework like React"]
+                    },
+                    {
+                        title: "Backend & Database Fundamentals",
+                        duration: "Weeks 9 – 13",
+                        desc: "Learn how servers, APIs, and databases power full-stack web applications.",
+                        items: ["Learn Python with Django or Node.js", "Work with SQL / MySQL databases", "Build authentication and CRUD features"]
+                    },
+                    {
+                        title: "Build & Deploy Real Projects",
+                        duration: "Weeks 14 – 17",
+                        desc: "Create portfolio-worthy applications and deploy them live on the web.",
+                        items: ["Build 2–3 full-stack web projects", "Deploy projects on GitHub / cloud hosting", "Prepare a developer resume and GitHub profile"]
+                    },
+                    {
+                        title: "Interviews & Developer Roles",
+                        duration: "Week 18+",
+                        desc: "Prepare for technical interviews and apply for web development opportunities.",
+                        items: ["Practice coding and web fundamentals", "Apply for internships and junior developer roles", "Contribute to open-source or team projects"]
+                    }
+                ]
+            },
+            {
+                name: "Data Analyst",
+                keywords: ["data analyst", "data analytics", "business analyst", "analytics", "power bi", "tableau"],
+                steps: [
+                    {
+                        title: "Data & Spreadsheet Foundations",
+                        duration: "Weeks 1 – 3",
+                        desc: "Build comfort working with datasets, formulas, and basic statistical concepts.",
+                        items: ["Master Excel formulas, PivotTables, and charts", "Learn descriptive statistics fundamentals", "Understand data cleaning best practices"]
+                    },
+                    {
+                        title: "SQL & Python for Data",
+                        duration: "Weeks 4 – 8",
+                        desc: "Query databases efficiently and automate analysis using Python.",
+                        items: ["Write SQL queries (SELECT, JOIN, GROUP BY)", "Learn Python with Pandas and NumPy", "Clean and transform real-world datasets"]
+                    },
+                    {
+                        title: "Data Visualization & Dashboards",
+                        duration: "Weeks 9 – 12",
+                        desc: "Turn raw numbers into clear visual stories for decision-makers.",
+                        items: ["Build interactive dashboards in Power BI or Tableau", "Create clear charts with Matplotlib / Seaborn", "Practice communicating business insights"]
+                    },
+                    {
+                        title: "Portfolio & Case Studies",
+                        duration: "Weeks 13 – 15",
+                        desc: "Document end-to-end data projects to demonstrate practical analytical skills.",
+                        items: ["Complete 3 public dataset analysis projects", "Publish notebooks and dashboards on GitHub", "Tailor your resume with measurable results"]
+                    },
+                    {
+                        title: "Internships & Analyst Roles",
+                        duration: "Week 16+",
+                        desc: "Prepare for SQL/Excel assessments and apply for junior data analyst roles.",
+                        items: ["Practice SQL and case-study interview questions", "Apply for data analyst internships", "Keep learning domain-specific metrics"]
+                    }
+                ]
+            },
+            {
+                name: "Digital Marketer",
+                keywords: ["digital market", "marketing", "seo", "social media", "content market"],
+                steps: [
+                    {
+                        title: "Marketing & Audience Fundamentals",
+                        duration: "Weeks 1 – 3",
+                        desc: "Understand customer personas, marketing funnels, and digital channels.",
+                        items: ["Learn core marketing funnel stages", "Define target audiences and messaging", "Explore content and brand strategy"]
+                    },
+                    {
+                        title: "SEO & Content Marketing",
+                        duration: "Weeks 4 – 7",
+                        desc: "Learn how to attract organic traffic through search and valuable content.",
+                        items: ["Practice keyword research and on-page SEO", "Write engaging blog and social copy", "Understand website optimization basics"]
+                    },
+                    {
+                        title: "Social Media & Paid Campaigns",
+                        duration: "Weeks 8 – 11",
+                        desc: "Plan campaigns across social platforms and learn paid advertising fundamentals.",
+                        items: ["Manage content calendars for social channels", "Learn Meta Ads and Google Ads basics", "Build email marketing sequences"]
+                    },
+                    {
+                        title: "Analytics & Campaign Portfolio",
+                        duration: "Weeks 12 – 14",
+                        desc: "Measure campaign performance and showcase real results.",
+                        items: ["Track traffic and conversions in Google Analytics", "Run a sample campaign or audit a real brand", "Build a results-focused marketing portfolio"]
+                    },
+                    {
+                        title: "Internships & Marketing Roles",
+                        duration: "Week 15+",
+                        desc: "Start applying for digital marketing internships and growth roles.",
+                        items: ["Earn free certifications (Google / HubSpot)", "Apply for digital marketing internships", "Stay current with platform and SEO updates"]
+                    }
+                ]
+            },
+            {
+                name: "AI & Machine Learning Specialist",
+                keywords: ["ai", "artificial intelligence", "machine learning", "ml", "deep learning", "data scien"],
+                steps: [
+                    {
+                        title: "Python & Math Foundations",
+                        duration: "Weeks 1 – 4",
+                        desc: "Build the programming and mathematical base needed for AI and machine learning.",
+                        items: ["Master Python programming fundamentals", "Review linear algebra, probability, and statistics", "Work with NumPy and Pandas"]
+                    },
+                    {
+                        title: "Core Machine Learning",
+                        duration: "Weeks 5 – 9",
+                        desc: "Learn supervised and unsupervised algorithms and how to evaluate models.",
+                        items: ["Study regression, classification, and clustering", "Build models using Scikit-learn", "Learn feature engineering and cross-validation"]
+                    },
+                    {
+                        title: "Deep Learning & Modern AI",
+                        duration: "Weeks 10 – 14",
+                        desc: "Explore neural networks, NLP, computer vision, and generative AI tools.",
+                        items: ["Learn PyTorch or TensorFlow basics", "Build NLP or image classification models", "Explore LLM APIs and prompt engineering"]
+                    },
+                    {
+                        title: "End-to-End AI Projects",
+                        duration: "Weeks 15 – 18",
+                        desc: "Deploy working AI applications to prove practical engineering capability.",
+                        items: ["Build and deploy 2–3 AI/ML projects", "Document experiments cleanly on GitHub", "Prepare an AI-focused technical resume"]
+                    },
+                    {
+                        title: "Research, Internships & AI Roles",
+                        duration: "Week 19+",
+                        desc: "Transition into AI engineering, ML internships, or data science roles.",
+                        items: ["Practice ML system design and Python coding", "Apply for AI/ML internships and junior roles", "Follow new papers and open-source AI tools"]
+                    }
+                ]
+            },
+            {
+                name: "Cybersecurity Analyst",
+                keywords: ["cyber", "security", "ethical hack", "pentest", "infosec", "soc"],
+                steps: [
+                    {
+                        title: "Networking & Operating System Basics",
+                        duration: "Weeks 1 – 4",
+                        desc: "Understand how networks, servers, and operating systems communicate and operate.",
+                        items: ["Learn TCP/IP, DNS, HTTP, and subnetting", "Gain comfort with Linux command line", "Understand Windows & Linux security basics"]
+                    },
+                    {
+                        title: "Core Security Concepts",
+                        duration: "Weeks 5 – 8",
+                        desc: "Study common vulnerabilities, threats, cryptography, and defensive principles.",
+                        items: ["Learn OWASP Top 10 web vulnerabilities", "Understand firewalls, VPNs, and encryption", "Study authentication and access control"]
+                    },
+                    {
+                        title: "Hands-On Labs & Security Tools",
+                        duration: "Weeks 9 – 13",
+                        desc: "Practice identifying and mitigating threats in safe lab environments.",
+                        items: ["Practice on TryHackMe or Hack The Box", "Use Wireshark, Nmap, and Burp Suite", "Learn basic Python or Bash scripting"]
+                    },
+                    {
+                        title: "Certifications & Practical Documentation",
+                        duration: "Weeks 14 – 17",
+                        desc: "Validate your knowledge with recognized credentials and documented write-ups.",
+                        items: ["Prepare for CompTIA Security+ or Google Cybersecurity", "Publish lab write-ups and home-lab projects", "Build a security-focused technical resume"]
+                    },
+                    {
+                        title: "SOC Internships & Analyst Roles",
+                        duration: "Week 18+",
+                        desc: "Apply for junior security analyst, SOC analyst, or IT security internships.",
+                        items: ["Practice incident response interview scenarios", "Apply for cybersecurity internships", "Stay updated on emerging threats and CVEs"]
+                    }
+                ]
+            }
+        ];
+
+        function formatCareerTitle(text) {
+            return text
+                .trim()
+                .replace(/\s+/g, " ")
+                .split(" ")
+                .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                .join(" ");
+        }
+
+        function buildCustomRoadmap(careerName) {
+            return [
+                {
+                    title: `${careerName} Foundations & Core Concepts`,
+                    duration: "Weeks 1 – 3",
+                    desc: `Build a solid understanding of what a ${careerName} does, core industry principles, and essential terminology.`,
+                    items: [
+                        `Research key responsibilities and daily workflows of a ${careerName}`,
+                        `Learn foundational concepts, frameworks, and terminology`,
+                        `Explore beginner courses, books, and trusted learning resources`
+                    ]
+                },
+                {
+                    title: `Develop Essential ${careerName} Skills & Tools`,
+                    duration: "Weeks 4 – 8",
+                    desc: `Master the core technical, analytical, or creative tools used by professionals in this field.`,
+                    items: [
+                        `Identify and learn the top industry-standard tools for ${careerName}`,
+                        `Practice core techniques through guided exercises`,
+                        `Close major skill gaps identified in your Skill Gap Analysis`
+                    ]
+                },
+                {
+                    title: "Hands-On Projects & Practical Experience",
+                    duration: "Weeks 9 – 13",
+                    desc: `Apply what you have learned to real-world scenarios to build confidence and proof of skill.`,
+                    items: [
+                        `Complete 2–3 beginner-to-intermediate ${careerName} projects`,
+                        `Document your process, challenges, and outcomes`,
+                        `Seek feedback from mentors, peers, or online communities`
+                    ]
+                },
+                {
+                    title: "Portfolio, Resume & Interview Preparation",
+                    duration: "Weeks 14 – 16",
+                    desc: `Package your experience clearly so employers can immediately see your readiness.`,
+                    items: [
+                        `Create a tailored resume highlighting ${careerName} skills and projects`,
+                        `Build an online portfolio or LinkedIn profile showcasing your work`,
+                        `Practice common ${careerName} interview questions and case scenarios`
+                    ]
+                },
+                {
+                    title: "Internships, Networking & Career Launch",
+                    duration: "Week 17+",
+                    desc: `Start applying for opportunities and keep growing through real industry exposure.`,
+                    items: [
+                        `Apply for ${careerName} internships, apprenticeships, or entry-level roles`,
+                        `Connect with experienced professionals in the field`,
+                        `Continue upskilling and tracking milestones in CareerGenie`
+                    ]
+                }
+            ];
+        }
+
+        function findRoadmap(userInput) {
+            const cleaned = userInput.trim().toLowerCase();
+            const match = ROADMAP_LIBRARY.find(entry =>
+                entry.name.toLowerCase() === cleaned ||
+                entry.keywords.some(kw => cleaned.includes(kw) || kw.includes(cleaned))
+            );
+
+            if (match) {
+                return {
+                    displayName: match.name,
+                    steps: match.steps
+                };
+            }
+
+            const formattedName = formatCareerTitle(userInput);
+            return {
+                displayName: formattedName,
+                steps: buildCustomRoadmap(formattedName)
+            };
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function generateRoadmap(careerText) {
+            const { displayName, steps } = findRoadmap(careerText);
+            const container = document.getElementById("roadmapContainer");
+            const banner = document.getElementById("roadmapBanner");
+            const placeholder = document.getElementById("roadmapPlaceholder");
+
+            document.getElementById("roadmapCareerName").textContent = displayName;
+
+            container.innerHTML = steps.map((step, index) => `
+                <div class="step">
+                    <div class="step-header">
+                        <span class="step-number">STEP 0${index + 1}</span>
+                        <span class="step-duration"><i class="fa-regular fa-clock"></i> ${escapeHtml(step.duration)}</span>
+                    </div>
+                    <h3>${escapeHtml(step.title)}</h3>
+                    <p>${escapeHtml(step.desc)}</p>
+                    <ul>
+                        ${step.items.map(item => `<li><i class="fa-solid fa-circle-check"></i><span>${escapeHtml(item)}</span></li>`).join("")}
+                    </ul>
+                </div>
+            `).join("");
+
+            placeholder.style.display = "none";
+            banner.style.display = "flex";
+            container.style.display = "block";
+            banner.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        document.getElementById("roadmapForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const input = document.getElementById("careerInput");
+            const errorBox = document.getElementById("inputError");
+            const value = input.value.trim();
+
+            if (!value) {
+                errorBox.style.display = "block";
+                input.focus();
+                return;
+            }
+
+            errorBox.style.display = "none";
+            generateRoadmap(value);
+        });
+    </script>
 
 </body>
 </html>

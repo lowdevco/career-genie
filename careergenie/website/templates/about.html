@@ -1,0 +1,683 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerGenie | About Us</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #faf8ff;
+            color: #32145f;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            width: 100%;
+            min-height: 85px;
+            padding: 10px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #eee7fa;
+            box-shadow: 0 4px 20px rgba(50, 20, 95, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            width: 190px;
+            height: 65px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 38px;
+        }
+
+        .nav-links a {
+            color: #32145f;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            position: relative;
+            padding: 4px 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            height: 2px;
+            background: #8b43d4;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #8b43d4;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .dashboard-btn {
+            background: linear-gradient(135deg, #8b43d4, #32145f);
+            color: #ffffff !important;
+            padding: 11px 25px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600 !important;
+            text-decoration: none;
+            box-shadow: 0 6px 16px rgba(100, 36, 165, 0.22);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .dashboard-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(100, 36, 165, 0.32);
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 95px 20px 80px;
+            background: radial-gradient(circle at top center, #efe4ff 0%, #f8f4ff 48%, #ffffff 100%);
+            border-bottom: 1px solid #efe8fb;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            color: #6424a5;
+            border: 1px solid #e4d4fa;
+            padding: 7px 18px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(50, 20, 95, 0.05);
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            font-weight: 800;
+            color: #32145f;
+            line-height: 1.2;
+            margin-bottom: 18px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #8b43d4, #4c1d95);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto 38px;
+            color: #64537c;
+            font-size: 15.5px;
+            line-height: 1.85;
+        }
+
+        .hero-highlights {
+            max-width: 880px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .highlight-pill {
+            background: #ffffff;
+            border: 1px solid #ebe1fa;
+            border-radius: 16px;
+            padding: 18px 14px;
+            box-shadow: 0 6px 20px rgba(50, 20, 95, 0.05);
+            transition: transform 0.25s ease;
+        }
+
+        .highlight-pill:hover {
+            transform: translateY(-4px);
+        }
+
+        .highlight-pill i {
+            font-size: 20px;
+            color: #8b43d4;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .highlight-pill strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: #32145f;
+        }
+
+        .highlight-pill span {
+            font-size: 12px;
+            color: #7a6b90;
+        }
+
+        /* ABOUT CONTENT */
+        .about-section {
+            padding: 90px 8%;
+            background: #ffffff;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #8b43d4;
+            margin-bottom: 10px;
+        }
+
+        .about-content h2 {
+            color: #32145f;
+            font-size: 34px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            color: #66587b;
+            font-size: 14.5px;
+            line-height: 1.9;
+            margin-bottom: 16px;
+        }
+
+        .about-points {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 18px;
+            margin-top: 24px;
+        }
+
+        .about-point {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #32145f;
+        }
+
+        .about-point i {
+            color: #8b43d4;
+            font-size: 15px;
+        }
+
+        .about-visual {
+            width: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(50, 20, 95, 0.14);
+            border: 4px solid #ffffff;
+            outline: 1px solid #e9defa;
+            background: #f5effe;
+        }
+
+        .about-visual img {
+            width: 100%;
+            height: 100%;
+            min-height: 340px;
+            max-height: 410px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.45s ease;
+        }
+
+        .about-visual:hover img {
+            transform: scale(1.03);
+        }
+
+        /* MISSION AND VISION */
+        .mission-section {
+            padding: 85px 8%;
+            background: linear-gradient(180deg, #f5effe 0%, #faf8ff 100%);
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 52px;
+        }
+
+        .section-heading h2 {
+            color: #32145f;
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: #6e5f85;
+            font-size: 14.5px;
+            line-height: 1.7;
+        }
+
+        .mission-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .mission-card {
+            background: #ffffff;
+            padding: 42px 36px;
+            border-radius: 22px;
+            text-align: left;
+            border: 1px solid #ece3fa;
+            border-top: 4px solid #8b43d4;
+            box-shadow: 0 10px 30px rgba(50, 20, 95, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 38px rgba(50, 20, 95, 0.12);
+        }
+
+        .mission-icon {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f1e6ff, #e4d0ff);
+            color: #6424a5;
+            border-radius: 18px;
+            font-size: 26px;
+        }
+
+        .mission-card h3 {
+            color: #32145f;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .mission-card p {
+            color: #6b5d80;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* WHY CAREERGENIE */
+        .why-section {
+            padding: 85px 8% 95px;
+            background: #ffffff;
+        }
+
+        .why-grid {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .why-card {
+            background: #faf8ff;
+            padding: 36px 28px;
+            border: 1px solid #ece3fa;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .why-card:hover {
+            transform: translateY(-7px);
+            background: #ffffff;
+            border-color: #d2b4f8;
+            box-shadow: 0 14px 32px rgba(50, 20, 95, 0.09);
+        }
+
+        .why-icon {
+            width: 62px;
+            height: 62px;
+            margin: 0 auto 20px;
+            border-radius: 18px;
+            background: #ffffff;
+            border: 1px solid #eadffb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8b43d4;
+            font-size: 25px;
+            box-shadow: 0 6px 16px rgba(100, 36, 165, 0.08);
+        }
+
+        .why-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #32145f;
+            margin-bottom: 10px;
+        }
+
+        .why-card p {
+            color: #6e5f85;
+            font-size: 13.5px;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 960px) {
+            .hero-highlights {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .navbar {
+                padding: 12px 4%;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                gap: 14px;
+                padding: 14px 5%;
+            }
+
+            .brand-logo {
+                width: 170px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .hero {
+                padding: 65px 20px 55px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero-highlights,
+            .about-points,
+            .mission-grid,
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content h2,
+            .section-heading h2 {
+                font-size: 26px;
+            }
+
+            .mission-card {
+                padding: 30px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="{% url 'home' %}" class="brand">
+            <img src="{% static 'images/careergenie-logo.png' %}"
+                 alt="CareerGenie Logo"
+                 class="brand-logo">
+        </a>
+
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}" class="active">About</a>
+            <a href="{% url 'features' %}">Features</a>
+        </nav>
+
+        <a href="{% url 'Dashboard' %}" class="dashboard-btn">Dashboard</a>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-badge">
+            <i class="fa-solid fa-sparkles"></i> Smart Career Guidance
+        </div>
+
+        <h1>About <span>CareerGenie</span></h1>
+
+        <p>
+            Empowering students and graduates to discover their potential, explore
+            the right career opportunities, and build a confident future through
+            AI-powered career guidance.
+        </p>
+
+        <div class="hero-highlights">
+            <div class="highlight-pill">
+                <i class="fa-solid fa-compass"></i>
+                <strong>AI Guidance</strong>
+                <span>Tailored career paths</span>
+            </div>
+            <div class="highlight-pill">
+                <i class="fa-solid fa-layer-group"></i>
+                <strong>Skill Analysis</strong>
+                <span>Spot &amp; close gaps</span>
+            </div>
+            <div class="highlight-pill">
+                <i class="fa-solid fa-route"></i>
+                <strong>Roadmaps</strong>
+                <span>Step-by-step plans</span>
+            </div>
+            <div class="highlight-pill">
+                <i class="fa-solid fa-chart-line"></i>
+                <strong>Progress</strong>
+                <span>Track every milestone</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-content">
+                <span class="section-eyebrow">Who We Are</span>
+                <h2>Discover Your Future with CareerGenie</h2>
+
+                <p>
+                    CareerGenie is an AI-based career guidance and personalized
+                    roadmap platform designed to support students and fresh
+                    graduates in making informed career decisions.
+                </p>
+
+                <p>
+                    Choosing the right career can be challenging. CareerGenie
+                    helps students understand their interests, skills, educational
+                    background, and strengths to explore suitable career
+                    opportunities.
+                </p>
+
+                <p>
+                    The platform also supports continuous growth through skill gap
+                    analysis, structured learning roadmaps, curated resources, and
+                    progress tracking.
+                </p>
+
+                <div class="about-points">
+                    <div class="about-point">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Personalized Career Matches</span>
+                    </div>
+                    <div class="about-point">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Clear Skill Gap Insights</span>
+                    </div>
+                    <div class="about-point">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Structured Learning Roadmaps</span>
+                    </div>
+                    <div class="about-point">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>AI Learning Assistant</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-visual">
+                <img src="{% static 'Gemini_Generated_Image_.png' %}"
+                     alt="Students planning their career with CareerGenie">
+            </div>
+        </div>
+    </section>
+
+    <!-- MISSION AND VISION -->
+    <section class="mission-section">
+        <div class="section-heading">
+            <span class="section-eyebrow">Our Purpose</span>
+            <h2>Our Mission &amp; Vision</h2>
+            <p>Helping students move forward with clarity, skills, and confidence.</p>
+        </div>
+
+        <div class="mission-grid">
+            <div class="mission-card">
+                <div class="mission-icon">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <h3>Our Mission</h3>
+                <p>
+                    To provide accessible and personalized career guidance that
+                    helps students identify their strengths, improve their skills,
+                    and make better career decisions.
+                </p>
+            </div>
+
+            <div class="mission-card">
+                <div class="mission-icon">
+                    <i class="fa-solid fa-eye"></i>
+                </div>
+                <h3>Our Vision</h3>
+                <p>
+                    To become a trusted career guidance platform that empowers
+                    students to achieve their goals and build meaningful
+                    professional futures.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CAREERGENIE -->
+    <section class="why-section">
+        <div class="section-heading">
+            <span class="section-eyebrow">Why Us</span>
+            <h2>Why Choose CareerGenie?</h2>
+            <p>Smart, student-friendly support for every step of your career journey.</p>
+        </div>
+
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+                <h3>Personalized Guidance</h3>
+                <p>
+                    Career suggestions tailored to your individual interests,
+                    skills, and educational background.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <h3>AI-Based Support</h3>
+                <p>
+                    Smart assistance to help students explore career possibilities,
+                    clear doubts, and plan learning steps.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <h3>Skill Development</h3>
+                <p>
+                    Understand your skill gaps clearly and follow actionable steps
+                    to become career-ready.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    {% include 'footer.html' %}
+
+</body>
+</html>

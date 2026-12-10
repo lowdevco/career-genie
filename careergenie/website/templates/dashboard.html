@@ -1,428 +1,592 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerGenie | Dashboard</title>
 
-<title>CareerGenie | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
+        html {
+            scroll-behavior: smooth;
+        }
 
-body {
-    background: #F7F5FC;
-    color: #29213A;
-}
+        body {
+            background: #faf8ff;
+            color: #32145f;
+            overflow-x: hidden;
+        }
 
-/* NAVBAR */
+        /* NAVBAR */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            min-height: 82px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            padding: 10px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 1px solid #eee7fa;
+            box-shadow: 0 4px 20px rgba(50, 20, 95, 0.06);
+        }
 
-.navbar {
-    background: #32145F;
-    padding: 12px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    box-shadow: 0 4px 15px rgba(35,15,65,0.15);
-}
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
 
-.logo {
-    display: flex;
-    align-items: center;
-}
+        .logo img {
+            width: 180px;
+            height: 60px;
+            object-fit: contain;
+            display: block;
+        }
 
-.logo img {
-    width: 175px;
-    height: 58px;
-    object-fit: contain;
-}
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
 
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    flex-wrap: wrap;
-}
+        .nav-links a {
+            color: #32145f;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
 
-.nav-links a {
-    color: #fff;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 500;
-    transition: 0.3s;
-}
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            height: 2px;
+            background: #8b43d4;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
 
-.nav-links a:hover,
-.nav-links a.active {
-    color: #D9C2FF;
-}
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #8b43d4;
+        }
 
-/* MAIN CONTENT */
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
 
-.container {
-    max-width: 1200px;
-    margin: auto;
-    padding: 45px 6%;
-}
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 45px 6% 75px;
+        }
 
-/* WELCOME SECTION */
+        /* WELCOME BANNER */
+        .welcome {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #32145f 0%, #5e279e 55%, #8b43d4 100%);
+            padding: 46px 44px;
+            border-radius: 24px;
+            color: #ffffff;
+            margin-bottom: 46px;
+            box-shadow: 0 18px 40px rgba(50, 20, 95, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
 
-.welcome {
-    background: linear-gradient(120deg, #32145F, #7042A7);
-    padding: 40px;
-    border-radius: 18px;
-    color: white;
-    margin-bottom: 40px;
-    box-shadow: 0 10px 25px rgba(50,20,95,0.15);
-}
+        .welcome::before,
+        .welcome::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+            pointer-events: none;
+        }
 
-.welcome h1 {
-    font-size: 29px;
-    font-weight: 700;
-    margin-bottom: 10px;
-}
+        .welcome::before {
+            width: 260px;
+            height: 260px;
+            top: -90px;
+            right: -60px;
+        }
 
-.welcome p {
-    font-size: 14px;
-    line-height: 1.8;
-    color: #E9DFF9;
-}
+        .welcome::after {
+            width: 170px;
+            height: 170px;
+            bottom: -70px;
+            right: 190px;
+        }
 
-/* SECTION HEADING */
+        .welcome-text {
+            max-width: 680px;
+            position: relative;
+            z-index: 1;
+        }
 
-.section-heading {
-    margin-bottom: 22px;
-}
+        .welcome-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 15px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            margin-bottom: 16px;
+            backdrop-filter: blur(6px);
+        }
 
-.section-heading h2 {
-    color: #32145F;
-    font-size: 23px;
-    font-weight: 700;
-}
+        .welcome h1 {
+            font-size: 34px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+        }
 
-.section-heading p {
-    color: #81778F;
-    font-size: 13px;
-    margin-top: 5px;
-}
+        .welcome p {
+            font-size: 14.5px;
+            line-height: 1.8;
+            color: #ece2fb;
+        }
 
-/* MODULE CARDS */
+        .welcome-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
 
-.cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-}
+        .welcome-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-size: 13.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
 
-.card {
-    background: white;
-    padding: 27px 23px;
-    border-radius: 15px;
-    border: 1px solid #EEE7FA;
-    box-shadow: 0 5px 18px rgba(40,20,70,0.05);
-    transition: 0.3s;
-}
+        .welcome-btn.primary {
+            background: #ffffff;
+            color: #32145f;
+            box-shadow: 0 8px 20px rgba(20, 6, 45, 0.2);
+        }
 
-.card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 25px rgba(50,20,95,0.12);
-    border-color: #CBB5ED;
-}
+        .welcome-btn.primary:hover {
+            transform: translateY(-2px);
+            background: #f5effe;
+        }
 
-.card-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    background: #EEE7FA;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 24px;
-    margin-bottom: 18px;
-}
+        .welcome-btn.secondary {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
 
-.card h3 {
-    color: #32145F;
-    font-size: 17px;
-    margin-bottom: 9px;
-}
+        .welcome-btn.secondary:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.22);
+        }
 
-.card p {
-    color: #81778F;
-    font-size: 12px;
-    line-height: 1.8;
-    min-height: 45px;
-}
+        /* SECTION HEADING */
+        .section-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
 
-.card a {
-    display: inline-block;
-    margin-top: 18px;
-    background: #32145F;
-    color: white;
-    text-decoration: none;
-    padding: 9px 18px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 500;
-    transition: 0.3s;
-}
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #8b43d4;
+            margin-bottom: 6px;
+        }
 
-.card a:hover {
-    background: #7042A7;
-}
+        .section-heading h2 {
+            color: #32145f;
+            font-size: 26px;
+            font-weight: 800;
+        }
 
-/* INFO SECTION */
+        .section-heading p {
+            color: #6e5f85;
+            font-size: 14px;
+            margin-top: 4px;
+        }
 
-.info-section {
-    margin-top: 40px;
-    background: #EEE7FA;
-    padding: 28px;
-    border-radius: 15px;
-}
+        /* DASHBOARD CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+        }
 
-.info-section h2 {
-    color: #32145F;
-    font-size: 20px;
-    margin-bottom: 10px;
-}
+        .card {
+            background: #ffffff;
+            padding: 32px 26px;
+            border-radius: 20px;
+            border: 1px solid #ece3fa;
+            box-shadow: 0 8px 24px rgba(50, 20, 95, 0.05);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
 
-.info-section p {
-    color: #665B76;
-    font-size: 13px;
-    line-height: 1.9;
-}
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #8b43d4, #32145f);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
 
-/* FOOTER */
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 36px rgba(50, 20, 95, 0.11);
+            border-color: #d4b8f8;
+        }
 
-footer {
-    background: #32145F;
-    text-align: center;
-    padding: 20px;
-    color: #E9DFF9;
-    font-size: 12px;
-    margin-top: 45px;
-}
+        .card:hover::before {
+            opacity: 1;
+        }
 
-/* RESPONSIVE */
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #f1e6ff, #e4d0ff);
+            color: #6424a5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 14px rgba(100, 36, 165, 0.09);
+            transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+        }
 
-@media(max-width: 900px) {
-    .cards {
-        grid-template-columns: repeat(2, 1fr);
-    }
+        .card:hover .card-icon {
+            transform: scale(1.06);
+            background: linear-gradient(135deg, #8b43d4, #32145f);
+            color: #ffffff;
+        }
 
-    .nav-links {
-        gap: 13px;
-    }
-}
+        .card h3 {
+            color: #32145f;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
 
-@media(max-width: 600px) {
-    .navbar {
-        justify-content: center;
-    }
+        .card p {
+            color: #6c5e82;
+            font-size: 13.5px;
+            line-height: 1.75;
+            flex-grow: 1;
+            margin-bottom: 22px;
+        }
 
-    .nav-links {
-        justify-content: center;
-    }
+        .card a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background: #f5effe;
+            color: #32145f;
+            text-decoration: none;
+            padding: 11px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.25s ease, color 0.25s ease, padding 0.25s ease;
+        }
 
-    .cards {
-        grid-template-columns: 1fr;
-    }
+        .card a i {
+            font-size: 12px;
+            transition: transform 0.25s ease;
+        }
 
-    .welcome {
-        padding: 28px 22px;
-    }
+        .card:hover a {
+            background: linear-gradient(135deg, #8b43d4, #32145f);
+            color: #ffffff;
+        }
 
-    .welcome h1 {
-        font-size: 23px;
-    }
+        .card:hover a i {
+            transform: translateX(4px);
+        }
 
-    .container {
-        padding: 30px 5%;
-    }
-}
-</style>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        /* INFO SECTION */
+        .info-section {
+            margin-top: 48px;
+            background: linear-gradient(135deg, #f3ebff 0%, #ffffff 100%);
+            border: 1px solid #e6d8fa;
+            padding: 34px 36px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            box-shadow: 0 8px 24px rgba(50, 20, 95, 0.05);
+        }
+
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            min-width: 60px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #8b43d4, #32145f);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 8px 18px rgba(100, 36, 165, 0.22);
+        }
+
+        .info-section h2 {
+            color: #32145f;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .info-section p {
+            color: #665b76;
+            font-size: 13.8px;
+            line-height: 1.85;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 960px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                justify-content: center;
+                padding: 14px 5%;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .container {
+                padding: 30px 5% 55px;
+            }
+
+            .welcome {
+                padding: 30px 24px;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .info-section {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 26px 22px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="{% url 'home' %}" class="logo">
+            <img src="{% static 'images/careergenie-logo.png' %}" alt="CareerGenie Logo">
+        </a>
 
-<header class="navbar">
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'Dashboard' %}" class="active">Dashboard</a>
+            <a href="{% url 'Career' %}">Career</a>
+            <a href="{% url 'Skills' %}">Skills</a>
+            <a href="{% url 'Roadmap' %}">Roadmap</a>
+            <a href="{% url 'AI Assistant' %}">AI Assistant</a>
+            <a href="{% url 'Progress' %}">Progress</a>
+            <a href="{% url 'Profile' %}">Profile</a>
+        </nav>
+    </header>
 
-    <div class="logo">
-        <img src="{% static 'images/careergenie-logo.png' %}" 
-             alt="CareerGenie Logo">
-    </div>
+    <!-- MAIN CONTENT -->
+    <main class="container">
 
-    <nav class="nav-links">
-        <a href="{% url 'home' %}">Home</a>
-        <a href="{% url 'Dashboard' %}" class="active">Dashboard</a>
-        <a href="{% url 'Career' %}">Career</a>
-        <a href="{% url 'Skills' %}">Skills</a>
-        <a href="{% url 'Roadmap' %}">Roadmap</a>
-        <a href="{% url 'AI Assistant' %}">AI Assistant</a>
-        <a href="{% url 'Progress' %}">Progress</a>
-        <a href="{% url 'Profile' %}">Profile</a>
-    </nav>
-
-</header>
-
-<!-- MAIN DASHBOARD -->
-
-<main class="container">
-
-    <!-- WELCOME -->
-
-    <section class="welcome">
-
-        <h1>Welcome to CareerGenie!</h1>
-
-        <p>
-            Discover your potential, explore career opportunities
-            and build your personalized career roadmap.
-            Your future journey starts here.
-        </p>
-
-    </section>
-
-    <!-- MODULES -->
-
-    <section>
-
-        <div class="section-heading">
-            <h2>Explore Your Dashboard</h2>
-            <p>Everything you need to plan your career journey.</p>
-        </div>
-
-        <div class="cards">
-
-            <!-- CAREER -->
-
-            <div class="card">
-                <div class="card-icon"><i class="fa-solid fa-bullseye"></i></div>
-
-                <h3>Explore Careers</h3>
-
+        <!-- WELCOME BANNER -->
+        <section class="welcome">
+            <div class="welcome-text">
+                <div class="welcome-badge">
+                    <i class="fa-solid fa-sparkles"></i> CareerGenie Workspace
+                </div>
+                <h1>Welcome to CareerGenie!</h1>
                 <p>
-                    Discover different career opportunities
-                    based on your interests and goals.
+                    Discover your potential, explore tailored career opportunities,
+                    and build your personalized career roadmap. Your future journey
+                    starts here.
                 </p>
-
-                <a href="career.html">Explore Now →</a>
             </div>
 
-            <!-- SKILLS -->
+            <div class="welcome-actions">
+                <a href="{% url 'Career' %}" class="welcome-btn primary">
+                    <i class="fa-solid fa-compass"></i> Explore Careers
+                </a>
+                <a href="{% url 'AI Assistant' %}" class="welcome-btn secondary">
+                    <i class="fa-solid fa-robot"></i> Ask AI Assistant
+                </a>
+            </div>
+        </section>
 
-            <div class="card">
-                <div class="card-icon"><i class="fa-solid fa-lightbulb"></i></div>
-
-                <h3>Skill Gap Analysis</h3>
-
-                <p>
-                    Identify your current skills and understand
-                    which skills you need to improve.
-                </p>
-
-                <a href="skills.html">Analyze Skills →</a>
+        <!-- DASHBOARD MODULES -->
+        <section>
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">Your Career Toolkit</span>
+                    <h2>Explore Your Dashboard</h2>
+                    <p>Everything you need to plan, track, and accelerate your career journey.</p>
+                </div>
             </div>
 
-            <!-- ROADMAP -->
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-bullseye"></i></div>
+                    <h3>Explore Careers</h3>
+                    <p>Discover different career opportunities tailored to your interests, strengths, and goals.</p>
+                    <a href="{% url 'Career' %}">
+                        <span>Explore Now</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
 
-            <div class="card">
-                <div class="card-icon"><i class="fa-solid fa-map"></i></div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                    <h3>Skill Gap Analysis</h3>
+                    <p>Identify your current skills and clearly understand which skills you need to improve.</p>
+                    <a href="{% url 'Skills' %}">
+                        <span>Analyze Skills</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
 
-                <h3>Career Roadmap</h3>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-map"></i></div>
+                    <h3>Career Roadmap</h3>
+                    <p>Follow a structured, step-by-step learning path designed to achieve your career goals.</p>
+                    <a href="{% url 'Roadmap' %}">
+                        <span>View Roadmap</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
 
-                <p>
-                    Follow a structured learning path
-                    to achieve your career goals.
-                </p>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-robot"></i></div>
+                    <h3>AI Assistant</h3>
+                    <p>Get instant career guidance, doubt support, and helpful suggestions for your journey.</p>
+                    <a href="{% url 'AI Assistant' %}">
+                        <span>Ask AI</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
 
-                <a href="roadmap.html">View Roadmap →</a>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Progress Tracking</h3>
+                    <p>Track your learning activities, milestones, and career preparation progress in one place.</p>
+                    <a href="{% url 'Progress' %}">
+                        <span>View Progress</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-user"></i></div>
+                    <h3>My Profile</h3>
+                    <p>View and manage your personal information, educational details, and career goals.</p>
+                    <a href="{% url 'Profile' %}">
+                        <span>View Profile</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
             </div>
+        </section>
 
-            <!-- AI ASSISTANT -->
-
-            <div class="card">
-                <div class="card-icon"><i class="fa-solid fa-robot"></i></div>
-
-                <h3>AI Assistant</h3>
-
-                <p>
-                    Get career guidance and helpful suggestions
-                    for your professional journey.
-                </p>
-
-                <a href="assistant.html">Ask AI →</a>
+        <!-- INFO SECTION -->
+        <section class="info-section">
+            <div class="info-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
             </div>
-
-            <!-- PROGRESS -->
-
-            <div class="card">
-                <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
-
-                <h3>Progress Tracking</h3>
-
+            <div>
+                <h2>Your Career Journey Starts Here!</h2>
                 <p>
-                    Track your learning activities and
-                    monitor your career preparation progress.
+                    CareerGenie is an AI-based career guidance platform designed to help
+                    students and graduates discover suitable career paths, identify skill
+                    gaps, and create personalized learning roadmaps for their future.
                 </p>
-
-                <a href="progress.html">View Progress →</a>
             </div>
+        </section>
 
-            <!-- PROFILE -->
+    </main>
 
-            <div class="card">
-                <div class="card-icon"><i class="fa-solid fa-user"></i></div>
-
-                <h3>My Profile</h3>
-
-                <p>
-                    View and manage your personal information,
-                    educational details and career goals.
-                </p>
-
-                <a href="profile.html">View Profile →</a>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ABOUT SECTION -->
-
-    <section class="info-section">
-
-        <h2>Your Career Journey Starts Here!</h2>
-
-        <p>
-            CareerGenie is an AI-based career guidance platform
-            designed to help students and graduates discover
-            suitable career paths, identify skill gaps and
-            create personalized learning roadmaps for their future.
-        </p>
-
-    </section>
-
-</main>
-
-<!-- FOOTER -->
-
-<footer>
-    © 2026 CareerGenie. All Rights Reserved.
-</footer>
+    <!-- FOOTER -->
+    {% include 'footer.html' %}
 
 </body>
 </html>

@@ -107,116 +107,49 @@ body {
 }
 
 
-/* =========================
-   HERO SECTION
-========================= */
 
-.hero {
-    min-height: 570px;
+/* =========================================
+   HERO SECTION - HEIGHT & IMAGE POSITION
+========================================= */
 
-    padding: 90px 10%;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 50px;
-
-    background:
-        radial-gradient(circle at 90% 20%,
-        #eee5ff 0%,
-        transparent 35%),
-        linear-gradient(120deg, #ffffff, #faf8ff);
+/* Slightly increase homepage hero height */
+.hero-section {
+    min-height: 660px;
+    padding-top: 75px;
+    padding-bottom: 75px;
+    box-sizing: border-box;
 }
 
-.hero-content {
-    max-width: 650px;
+/* Move the student image slightly closer to the text */
+.hero-image {
+    transform: translateX(-35px);
 }
 
-.tagline {
-    display: inline-block;
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .hero-section {
+        min-height: 620px;
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
 
-    color: var(--primary);
-
-    font-size: 13px;
-    font-weight: 700;
-
-    letter-spacing: 3px;
-
-    margin-bottom: 22px;
+    .hero-image {
+        transform: translateX(-15px);
+    }
 }
 
-.hero h1 {
-    font-size: 54px;
-    line-height: 1.25;
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: auto;
+        padding-top: 45px;
+        padding-bottom: 55px;
+    }
 
-    font-weight: 800;
-
-    color: var(--text-dark);
-
-    margin-bottom: 22px;
+    .hero-image {
+        transform: none;
+    }
 }
 
-.hero h1 span {
-    display: block;
-    color: var(--primary);
-}
-
-.hero-content p {
-    max-width: 560px;
-
-    font-size: 15px;
-    line-height: 1.9;
-
-    color: var(--text-light);
-
-    margin-bottom: 30px;
-}
-
-.start-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-
-    text-decoration: none;
-
-    background: linear-gradient(
-        135deg,
-        #8964dc,
-        #6240ad
-    );
-
-    color: #ffffff;
-
-    padding: 15px 30px;
-
-    border-radius: 10px;
-
-    font-size: 15px;
-    font-weight: 600;
-
-    box-shadow: 0 8px 20px rgba(118, 81, 201, 0.25);
-
-    transition: 0.3s;
-}
-
-.start-btn:hover {
-    transform: translateY(-4px);
-
-    box-shadow:
-        0 12px 25px rgba(118, 81, 201, 0.35);
-}
-
-.trust-text {
-    margin-top: 25px;
-
-    color: #8b829c;
-
-    font-size: 12px;
-    font-weight: 500;
-
-    letter-spacing: 1px;
-}
 
 
 /* =========================

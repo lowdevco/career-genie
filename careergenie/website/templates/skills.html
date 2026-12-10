@@ -2,539 +2,779 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerGenie | Skill Gap Analysis</title>
 
-<title>CareerGenie | Skill Gap Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
+        html {
+            scroll-behavior: smooth;
+        }
 
-body {
-    background: #F7F5FC;
-    color: #302344;
-}
+        body {
+            background: #faf8ff;
+            color: #32145f;
+            overflow-x: hidden;
+        }
 
-/* NAVBAR */
+        /* STICKY WHITE NAVBAR */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            min-height: 82px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            padding: 10px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 1px solid #eee7fa;
+            box-shadow: 0 4px 20px rgba(50, 20, 95, 0.06);
+        }
 
-.navbar {
-    background: #32145F;
-    padding: 12px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    box-shadow: 0 4px 15px rgba(35,15,65,0.15);
-}
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
 
-.logo img {
-    width: 200px;
-    height: 68px;
-    object-fit: contain;
-    display: block;
-}
+        .logo img {
+            width: 180px;
+            height: 60px;
+            object-fit: contain;
+            display: block;
+        }
 
-.nav-links {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-}
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
 
-.nav-links a {
-    color: white;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 500;
-}
+        .nav-links a {
+            color: #32145f;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
 
-.nav-links a:hover,
-.nav-links a.active {
-    color: #D9C2FF;
-}
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            height: 2px;
+            background: #8b43d4;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
 
-/* HERO */
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #8b43d4;
+        }
 
-.hero {
-    background: linear-gradient(120deg, #32145F, #7042A7);
-    padding: 55px 7%;
-    text-align: center;
-    color: white;
-}
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
 
-.hero h1 {
-    font-size: 32px;
-    margin-bottom: 12px;
-}
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 75px 20px 65px;
+            background: radial-gradient(circle at top center, #efe4ff 0%, #f8f4ff 48%, #ffffff 100%);
+            border-bottom: 1px solid #efe8fb;
+        }
 
-.hero p {
-    color: #E9DFF9;
-    font-size: 13px;
-    line-height: 1.8;
-}
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            color: #6424a5;
+            border: 1px solid #e4d4fa;
+            padding: 7px 18px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(50, 20, 95, 0.05);
+        }
 
-/* CONTAINER */
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            color: #32145f;
+            line-height: 1.2;
+            margin-bottom: 14px;
+            letter-spacing: -0.4px;
+        }
 
-.container {
-    max-width: 1150px;
-    margin: auto;
-    padding: 40px 6%;
-}
+        .hero h1 span {
+            background: linear-gradient(135deg, #8b43d4, #4c1d95);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-.section-heading {
-    margin-bottom: 25px;
-}
+        .hero p {
+            color: #64537c;
+            font-size: 15px;
+            line-height: 1.85;
+            max-width: 680px;
+            margin: 0 auto;
+        }
 
-.section-heading h2 {
-    color: #32145F;
-    font-size: 23px;
-}
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 50px 6% 80px;
+        }
 
-.section-heading p {
-    color: #81778F;
-    font-size: 13px;
-    margin-top: 5px;
-}
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #8b43d4;
+            margin-bottom: 6px;
+        }
 
-/* INPUT CARD */
+        .section-heading {
+            margin-bottom: 26px;
+        }
 
-.analysis-card {
-    background: white;
-    padding: 30px;
-    border-radius: 16px;
-    border: 1px solid #EEE7FA;
-    box-shadow: 0 5px 18px rgba(40,20,70,0.05);
-}
+        .section-heading h2 {
+            color: #32145f;
+            font-size: 26px;
+            font-weight: 800;
+        }
 
-.input-group {
-    margin-bottom: 22px;
-}
+        .section-heading p {
+            color: #6e5f85;
+            font-size: 14px;
+            margin-top: 5px;
+        }
 
-.input-group label {
-    display: block;
-    color: #32145F;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 9px;
-}
+        /* ANALYSIS FORM CARD */
+        .analysis-card {
+            background: #ffffff;
+            padding: 40px 38px;
+            border-radius: 24px;
+            border: 1px solid #ece3fa;
+            border-top: 4px solid #8b43d4;
+            box-shadow: 0 14px 36px rgba(50, 20, 95, 0.07);
+        }
 
-.input-group select,
-.input-group input {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #DDD3EE;
-    border-radius: 9px;
-    background: #FAF9FD;
-    outline: none;
-    font-size: 13px;
-    color: #302344;
-}
+        .input-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
 
-.input-group select:focus,
-.input-group input:focus {
-    border-color: #7042A7;
-    box-shadow: 0 0 0 3px rgba(112,66,167,0.1);
-}
+        .input-group {
+            margin-bottom: 22px;
+        }
 
-.analyze-btn {
-    width: 100%;
-    background: linear-gradient(120deg, #32145F, #7042A7);
-    color: white;
-    border: none;
-    padding: 14px;
-    border-radius: 9px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
-}
+        .input-group label {
+            display: block;
+            color: #32145f;
+            font-size: 13.5px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
 
-.analyze-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(50,20,95,0.2);
-}
+        .input-group select,
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid #e3d8f5;
+            border-radius: 14px;
+            background: #faf8ff;
+            outline: none;
+            font-size: 13.8px;
+            color: #32145f;
+            resize: vertical;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
 
-/* RESULTS */
+        .input-group select:focus,
+        .input-group input:focus,
+        .input-group textarea:focus {
+            background: #ffffff;
+            border-color: #8b43d4;
+            box-shadow: 0 0 0 4px rgba(139, 67, 212, 0.12);
+        }
 
-.result-section {
-    display: none;
-    margin-top: 30px;
-}
+        .input-hint {
+            display: block;
+            font-size: 12px;
+            color: #7d6e94;
+            margin-top: 6px;
+        }
 
-.result-card {
-    background: white;
-    border: 1px solid #EEE7FA;
-    border-radius: 14px;
-    padding: 25px;
-    margin-bottom: 18px;
-}
+        #disabilityDetailsGroup {
+            display: none;
+        }
 
-.result-card h3 {
-    color: #32145F;
-    font-size: 17px;
-    margin-bottom: 15px;
-}
+        .analyze-btn {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #8b43d4, #32145f);
+            color: #ffffff;
+            border: none;
+            padding: 15px 24px;
+            border-radius: 30px;
+            font-size: 14.5px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 6px;
+            box-shadow: 0 10px 24px rgba(100, 36, 165, 0.24);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
 
-.skill-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
+        .analyze-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(100, 36, 165, 0.34);
+        }
 
-.skill-tag {
-    background: #EEE7FA;
-    color: #512A85;
-    padding: 8px 14px;
-    border-radius: 7px;
-    font-size: 12px;
-}
+        /* RESULTS SECTION */
+        .result-section {
+            display: none;
+            margin-top: 50px;
+            animation: fadeIn 0.35s ease;
+        }
 
-.gap-tag {
-    background: #FFF0DB;
-    color: #96601B;
-    padding: 8px 14px;
-    border-radius: 7px;
-    font-size: 12px;
-}
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-.result-note {
-    color: #81778F;
-    font-size: 12px;
-    line-height: 1.8;
-    margin-top: 15px;
-}
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 24px;
+        }
 
-/* FOOTER */
+        .result-card {
+            background: #ffffff;
+            border: 1px solid #ece3fa;
+            border-radius: 20px;
+            padding: 28px 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 24px rgba(50, 20, 95, 0.05);
+        }
 
-footer {
-    background: #32145F;
-    color: #E9DFF9;
-    text-align: center;
-    padding: 20px;
-    font-size: 12px;
-    margin-top: 45px;
-}
+        .result-grid .result-card {
+            margin-bottom: 0;
+        }
 
-/* RESPONSIVE */
+        .result-card.primary-focus {
+            border-top: 4px solid #8b43d4;
+        }
 
-@media(max-width: 600px) {
-    .navbar {
-        justify-content: center;
-    }
+        .result-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #32145f;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
 
-    .logo img {
-        width: 185px;
-        height: 62px;
-    }
+        .result-card h3 i {
+            color: #8b43d4;
+            font-size: 18px;
+        }
 
-    .nav-links {
-        justify-content: center;
-        gap: 13px;
-    }
+        #careerResult {
+            font-size: 20px;
+            font-weight: 800;
+            color: #32145f;
+        }
 
-    .hero h1 {
-        font-size: 25px;
-    }
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
 
-    .container {
-        padding: 30px 5%;
-    }
+        .skill-tag {
+            background: #f3ebff;
+            color: #512a85;
+            border: 1px solid #e2d3f8;
+            padding: 8px 15px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
 
-    .analysis-card {
-        padding: 22px;
-    }
-}
-</style>
+        .gap-tag {
+            background: #fff4e5;
+            color: #9a5b13;
+            border: 1px solid #fde0b6;
+            padding: 8px 15px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .rec-item {
+            background: #faf8ff;
+            border: 1px solid #ece3fa;
+            border-radius: 16px;
+            padding: 20px 22px;
+            margin-bottom: 14px;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .rec-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .rec-item:hover {
+            transform: translateY(-3px);
+            background: #ffffff;
+            border-color: #d4b8f8;
+            box-shadow: 0 10px 22px rgba(50, 20, 95, 0.08);
+        }
+
+        .rec-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .rec-title {
+            color: #32145f;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .rec-badge {
+            background: linear-gradient(135deg, #8b43d4, #32145f);
+            color: #ffffff;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 5px 13px;
+            border-radius: 999px;
+        }
+
+        .rec-meta {
+            font-size: 13px;
+            color: #665b76;
+            line-height: 1.75;
+        }
+
+        .accessibility-box {
+            margin-top: 14px;
+            padding: 14px 18px;
+            background: #f5effe;
+            border-left: 4px solid #8b43d4;
+            border-radius: 12px;
+            font-size: 13px;
+            color: #32145f;
+            line-height: 1.75;
+        }
+
+        .warning-note {
+            margin-top: 14px;
+            padding: 13px 16px;
+            background: #fff4e5;
+            border-left: 4px solid #d97706;
+            border-radius: 12px;
+            font-size: 13px;
+            color: #7c4a0d;
+            line-height: 1.7;
+        }
+
+        .result-note {
+            color: #7d6e94;
+            font-size: 12.5px;
+            line-height: 1.75;
+            margin-top: 16px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .input-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                justify-content: center;
+                padding: 14px 5%;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .hero {
+                padding: 55px 20px 45px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .container {
+                padding: 35px 5% 60px;
+            }
+
+            .analysis-card,
+            .result-card {
+                padding: 24px 20px;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
-<!-- NAVBAR -->
+    <!-- STICKY WHITE NAVBAR -->
+    <header class="navbar">
+        <a href="{% url 'home' %}" class="logo">
+            <img src="{% static 'images/careergenie-logo.png' %}" alt="CareerGenie Logo">
+        </a>
 
-<header class="navbar">
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'Dashboard' %}">Dashboard</a>
+            <a href="{% url 'Career' %}">Career</a>
+            <a href="{% url 'Skills' %}" class="active">Skills</a>
+            <a href="{% url 'Roadmap' %}">Roadmap</a>
+            <a href="{% url 'AI Assistant' %}">AI Assistant</a>
+            <a href="{% url 'Progress' %}">Progress</a>
+            <a href="{% url 'Profile' %}">Profile</a>
+        </nav>
+    </header>
 
-    <div class="logo">
-        <img src="{% static 'images/careergenie-logo.png' %}"
-             alt="CareerGenie Logo">
-    </div>
-
-    <nav class="nav-links">
-        <a href="{% url 'home' %}">Home</a>
-        <a href="{% url 'Dashboard' %}">Dashboard</a>
-        <a href="{% url 'Career' %}">Career</a>
-        <a href="{% url 'Skills' %}" class="active">Skills</a>
-        <a href="{% url 'Roadmap' %}">Roadmap</a>
-        <a href="{% url 'AI Assistant' %}">AI Assistant</a>
-        <a href="{% url 'Progress' %}">Progress</a>
-        <a href="{% url 'Profile' %}">Profile</a>
-    </nav>
-
-</header>
-
-<!-- HERO -->
-
-<section class="hero">
-
-    <h1>Skill Gap Analysis</h1>
-
-    <p>
-        Identify your current skills and discover the skills
-        required to achieve your dream career.
-    </p>
-
-</section>
-
-<!-- MAIN CONTENT -->
-
-<main class="container">
-
-    <div class="section-heading">
-        <h2>Analyze Your Skills</h2>
-        <p>Enter your career goal and current skills below.</p>
-    </div>
-
-    <section class="analysis-card">
-
-        <form id="skillForm">
-
-            <div class="input-group">
-
-                <label for="career">Select Your Career Goal</label>
-
-                <select id="career" required>
-
-                    <option value="">Choose your career</option>
-
-                    <option value="Graphic Designer">
-                        Graphic Designer
-                    </option>
-
-                    <option value="Web Developer">
-                        Web Developer
-                    </option>
-
-                    <option value="UI/UX Designer">
-                        UI/UX Designer
-                    </option>
-
-                    <option value="Data Analyst">
-                        Data Analyst
-                    </option>
-
-                    <option value="Digital Marketer">
-                        Digital Marketer
-                    </option>
-
-                    <option value="AI Specialist">
-                        AI Specialist
-                    </option>
-
-                </select>
-
-            </div>
-
-            <div class="input-group">
-
-                <label for="currentSkills">
-                    Enter Your Current Skills
-                </label>
-
-                <input
-                    type="text"
-                    id="currentSkills"
-                    placeholder="Example: HTML, CSS, Photoshop"
-                    required
-                >
-
-            </div>
-
-            <button type="submit" class="analyze-btn">
-                Analyze My Skills
-            </button>
-
-        </form>
-
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-badge">
+            <i class="fa-solid fa-chart-line"></i> Smart Skill Assessment
+        </div>
+        <h1>Skill Gap <span>Analysis</span></h1>
+        <p>Assess your skills, interests, education, dislikes, and accessibility needs to get personalized career recommendations and discover what to learn next.</p>
     </section>
 
-    <!-- RESULT -->
-
-    <section class="result-section" id="resultSection">
-
+    <!-- MAIN CONTENT -->
+    <main class="container">
         <div class="section-heading">
-            <h2>Your Skill Analysis Result</h2>
-            <p>Compare your skills with the selected career requirements.</p>
+            <span class="section-eyebrow">Profile Evaluation</span>
+            <h2>Analyze Your Profile &amp; Skills</h2>
+            <p>Fill in your details below for a personalized skill gap analysis and career match.</p>
         </div>
 
-        <div class="result-card">
+        <section class="analysis-card">
+            <form id="skillForm">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="career">Target Career Goal</label>
+                        <input type="text" id="career" placeholder="Example: Web Developer, Data Analyst, Cybersecurity">
+                        <span class="input-hint">Type your goal, or leave blank to auto-recommend.</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="education">Educational Background</label>
+                        <input type="text" id="education" placeholder="Example: BCA, B.Tech CS, B.Com, High School" required>
+                    </div>
+                </div>
 
-            <h3>Career Goal</h3>
-            <p id="careerResult"></p>
+                <div class="input-group">
+                    <label for="currentSkills">Enter Your Current Skills</label>
+                    <input type="text" id="currentSkills" placeholder="Example: HTML, CSS, Python, Photoshop, Excel" required>
+                    <span class="input-hint">Separate multiple skills with commas.</span>
+                </div>
 
-        </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="interests">Your Interests</label>
+                        <textarea id="interests" rows="3" placeholder="Example: Coding, Design, Data, Writing, Marketing, AI" required></textarea>
+                        <span class="input-hint">Separate multiple interests with commas.</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="dislikes">Dislikes / Tasks You Want to Avoid</label>
+                        <textarea id="dislikes" rows="3" placeholder="Example: Math, Coding, Sales, Public speaking, Heavy travel"></textarea>
+                        <span class="input-hint">Careers tied to these will be filtered or flagged.</span>
+                    </div>
+                </div>
 
-        <div class="result-card">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="hasDisability">Do you have any disabilities or accessibility needs?</label>
+                        <select id="hasDisability" onchange="toggleDisabilityDetails()">
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                            <option value="prefer_not">Prefer not to say</option>
+                        </select>
+                    </div>
+                    <div class="input-group" id="disabilityDetailsGroup">
+                        <label for="disabilityDetails">Accessibility / Work Preferences (Optional)</label>
+                        <input type="text" id="disabilityDetails" placeholder="Example: Remote work, screen-reader friendly, flexible hours">
+                    </div>
+                </div>
 
-            <h3>Current Skills</h3>
+                <button type="submit" class="analyze-btn">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    Analyze My Skills &amp; Recommend Careers
+                </button>
+            </form>
+        </section>
 
-            <div class="skill-list" id="currentResult"></div>
+        <!-- RESULTS -->
+        <section class="result-section" id="resultSection">
+            <div class="section-heading">
+                <span class="section-eyebrow">Analysis Complete</span>
+                <h2>Your Personalized Skill Analysis Result</h2>
+                <p>Tailored to your skills, interests, education, dislikes, and accessibility preferences.</p>
+            </div>
 
-        </div>
+            <div class="result-card primary-focus">
+                <h3><i class="fa-solid fa-bullseye"></i> Primary Career Focus</h3>
+                <p id="careerResult"></p>
+                <div id="dislikeWarning"></div>
+                <div id="accessibilityResult"></div>
+            </div>
 
-        <div class="result-card">
+            <div class="result-grid">
+                <div class="result-card">
+                    <h3><i class="fa-solid fa-circle-check"></i> Your Current Skills</h3>
+                    <div class="skill-list" id="currentResult"></div>
+                </div>
 
-            <h3>Skills You Need to Learn</h3>
+                <div class="result-card">
+                    <h3><i class="fa-solid fa-graduation-cap"></i> Skills You Need to Learn (Skill Gap)</h3>
+                    <div class="skill-list" id="gapResult"></div>
+                    <p class="result-note" id="resultNote"></p>
+                </div>
+            </div>
 
-            <div class="skill-list" id="gapResult"></div>
+            <div class="result-card">
+                <h3><i class="fa-solid fa-star"></i> Top Personalized Career Recommendations</h3>
+                <div id="recommendationsList"></div>
+            </div>
+        </section>
+    </main>
 
-            <p class="result-note" id="resultNote"></p>
+    <!-- FOOTER -->
+    {% include 'footer.html' %}
 
-        </div>
+    <script>
+        const careerData = {
+            "Graphic Designer": {
+                skills: ["Photoshop", "Illustrator", "Typography", "Color Theory", "Layout Design"],
+                interests: ["design", "art", "creativity", "drawing", "visuals", "branding"],
+                avoidTags: ["design", "drawing", "visual work", "art"],
+                educationFit: ["design", "arts", "bfa", "bdes", "animation", "any"],
+                accessibility: "Remote-friendly, flexible deadlines, low physical strain, works well with ergonomic input devices."
+            },
+            "Web Developer": {
+                skills: ["HTML", "CSS", "JavaScript", "Responsive Design", "Git"],
+                interests: ["coding", "programming", "web", "technology", "apps", "problem solving"],
+                avoidTags: ["coding", "programming", "screen time", "desk work"],
+                educationFit: ["computer science", "it", "bca", "mca", "btech", "engineering", "diploma"],
+                accessibility: "Highly remote-friendly, flexible hours, strong support for screen readers and keyboard-only workflows."
+            },
+            "UI/UX Designer": {
+                skills: ["Figma", "Wireframing", "Prototyping", "User Research", "Typography"],
+                interests: ["design", "creativity", "psychology", "apps", "web", "research"],
+                avoidTags: ["design", "research", "client feedback", "visual work"],
+                educationFit: ["design", "computer science", "bca", "arts", "psychology", "any"],
+                accessibility: "Remote-friendly, collaborative digital tools, low physical demand."
+            },
+            "Data Analyst": {
+                skills: ["Excel", "SQL", "Python", "Data Visualization", "Statistics"],
+                interests: ["data", "numbers", "math", "analytics", "business", "research"],
+                avoidTags: ["math", "numbers", "spreadsheets", "statistics", "coding"],
+                educationFit: ["mathematics", "statistics", "commerce", "bcom", "economics", "computer science", "btech"],
+                accessibility: "Remote-friendly, structured independent work, minimal travel required."
+            },
+            "Digital Marketer": {
+                skills: ["SEO", "Social Media Marketing", "Content Creation", "Google Analytics", "Email Marketing"],
+                interests: ["marketing", "social media", "writing", "business", "creativity", "sales"],
+                avoidTags: ["sales", "marketing", "social media", "writing"],
+                educationFit: ["marketing", "bba", "mba", "commerce", "bcom", "mass communication", "arts", "any"],
+                accessibility: "Flexible schedule, remote-ready, compatible with voice-to-text and assistive writing tools."
+            },
+            "AI Specialist": {
+                skills: ["Python", "Machine Learning", "Statistics", "Data Analysis", "Deep Learning"],
+                interests: ["ai", "artificial intelligence", "coding", "data", "math", "technology", "research"],
+                avoidTags: ["math", "coding", "programming", "statistics"],
+                educationFit: ["computer science", "ai", "data science", "btech", "engineering", "mathematics", "mca"],
+                accessibility: "Remote-friendly, research-oriented, flexible work setup with assistive tech compatibility."
+            }
+        };
 
-    </section>
+        function toggleDisabilityDetails() {
+            const val = document.getElementById("hasDisability").value;
+            document.getElementById("disabilityDetailsGroup").style.display = val === "yes" ? "block" : "none";
+        }
 
-</main>
+        function parseList(value) {
+            return value.split(",").map(item => item.trim()).filter(item => item.length > 0);
+        }
 
-<footer>
-    © 2026 CareerGenie. All Rights Reserved.
-</footer>
+        document.getElementById("skillForm").addEventListener("submit", function(e) {
+            e.preventDefault();
 
-<script>
+            const typedCareer = document.getElementById("career").value.trim();
+            const education = document.getElementById("education").value.trim().toLowerCase();
+            const currentSkills = parseList(document.getElementById("currentSkills").value);
+            const interests = parseList(document.getElementById("interests").value).map(i => i.toLowerCase());
+            const dislikes = parseList(document.getElementById("dislikes").value).map(d => d.toLowerCase());
+            const hasDisability = document.getElementById("hasDisability").value;
+            const disabilityDetails = document.getElementById("disabilityDetails").value.trim();
 
-const careerSkills = {
+            const normalizedCurrent = currentSkills.map(skill => skill.toLowerCase());
 
-    "Graphic Designer": [
-        "Photoshop",
-        "Illustrator",
-        "Typography",
-        "Color Theory",
-        "Layout Design"
-    ],
+            const rankedCareers = Object.entries(careerData).map(([name, data]) => {
+                const matchedSkills = data.skills.filter(s => normalizedCurrent.includes(s.toLowerCase()));
+                const missingSkills = data.skills.filter(s => !normalizedCurrent.includes(s.toLowerCase()));
+                const interestMatches = interests.filter(u => data.interests.some(c => c.includes(u) || u.includes(c))).length;
+                const eduMatch = data.educationFit.includes("any") || data.educationFit.some(ed => education.includes(ed));
+                const dislikeClash = dislikes.some(u => data.avoidTags.some(t => t.includes(u) || u.includes(t)));
 
-    "Web Developer": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Responsive Design",
-        "Git"
-    ],
+                let score = (matchedSkills.length * 15) + (interestMatches * 20) + (eduMatch ? 15 : 0);
+                if (dislikeClash) score -= 50;
 
-    "UI/UX Designer": [
-        "Figma",
-        "Wireframing",
-        "Prototyping",
-        "User Research",
-        "Typography"
-    ],
+                return {
+                    name,
+                    score,
+                    readiness: Math.round((matchedSkills.length / data.skills.length) * 100),
+                    matchedSkills,
+                    missingSkills,
+                    dislikeClash,
+                    accessibility: data.accessibility
+                };
+            });
 
-    "Data Analyst": [
-        "Excel",
-        "SQL",
-        "Python",
-        "Data Visualization",
-        "Statistics"
-    ],
+            rankedCareers.sort((a, b) => b.score - a.score);
 
-    "Digital Marketer": [
-        "SEO",
-        "Social Media Marketing",
-        "Content Creation",
-        "Google Analytics",
-        "Email Marketing"
-    ],
+            let primaryCareer;
+            if (!typedCareer) {
+                primaryCareer = rankedCareers[0];
+            } else {
+                const matched = rankedCareers.find(c =>
+                    c.name.toLowerCase().includes(typedCareer.toLowerCase()) ||
+                    typedCareer.toLowerCase().includes(c.name.toLowerCase())
+                );
+                primaryCareer = matched || {
+                    name: typedCareer,
+                    readiness: null,
+                    matchedSkills: currentSkills,
+                    missingSkills: ["Core Domain Fundamentals", "Portfolio Projects", "Industry Tools", "Communication"],
+                    dislikeClash: false,
+                    accessibility: "Look for roles offering flexible work arrangements and assistive tool support tailored to your preferences."
+                };
+            }
 
-    "AI Specialist": [
-        "Python",
-        "Machine Learning",
-        "Statistics",
-        "Data Analysis",
-        "Deep Learning"
-    ]
+            document.getElementById("careerResult").textContent =
+                primaryCareer.readiness !== null
+                    ? `${primaryCareer.name} (${primaryCareer.readiness}% Skill Match)`
+                    : `${primaryCareer.name} (Custom Career Goal)`;
 
-};
+            document.getElementById("dislikeWarning").innerHTML = primaryCareer.dislikeClash
+                ? `<div class="warning-note"><strong>Note:</strong> This career overlaps with some of your listed dislikes. Check the personalized recommendations below for better-fitting alternatives.</div>`
+                : "";
 
-document.getElementById("skillForm").addEventListener("submit", function(e) {
+            document.getElementById("accessibilityResult").innerHTML = hasDisability === "yes"
+                ? `<div class="accessibility-box"><strong>Accessibility &amp; Work Fit:</strong> ${primaryCareer.accessibility}${disabilityDetails ? `<br><strong>Your Preferences Noted:</strong> ${disabilityDetails}` : ""}</div>`
+                : "";
 
-    e.preventDefault();
+            const currentResult = document.getElementById("currentResult");
+            currentResult.innerHTML = "";
+            currentSkills.forEach(skill => {
+                const tag = document.createElement("span");
+                tag.className = "skill-tag";
+                tag.textContent = skill;
+                currentResult.appendChild(tag);
+            });
 
-    const career = document.getElementById("career").value;
+            const gapResult = document.getElementById("gapResult");
+            gapResult.innerHTML = "";
+            if (primaryCareer.missingSkills.length === 0) {
+                const tag = document.createElement("span");
+                tag.className = "skill-tag";
+                tag.textContent = "All core skills covered!";
+                gapResult.appendChild(tag);
+            } else {
+                primaryCareer.missingSkills.forEach(skill => {
+                    const tag = document.createElement("span");
+                    tag.className = "gap-tag";
+                    tag.textContent = skill;
+                    gapResult.appendChild(tag);
+                });
+            }
 
-    const currentInput = document.getElementById("currentSkills").value;
+            document.getElementById("resultNote").textContent =
+                "This analysis combines your current skills, interests, educational background, dislikes, and accessibility needs to guide your next learning steps.";
 
-    const currentSkills = currentInput
-        .split(",")
-        .map(skill => skill.trim())
-        .filter(skill => skill.length > 0);
+            const filteredRecs = rankedCareers.filter(c => !c.dislikeClash).slice(0, 3);
+            const recsToShow = filteredRecs.length > 0 ? filteredRecs : rankedCareers.slice(0, 3);
 
-    const requiredSkills = careerSkills[career];
+            document.getElementById("recommendationsList").innerHTML = recsToShow.map(rec => `
+                <div class="rec-item">
+                    <div class="rec-header">
+                        <span class="rec-title">${rec.name}</span>
+                        <span class="rec-badge">${rec.readiness}% Skill Match</span>
+                    </div>
+                    <p class="rec-meta">
+                        <strong>Skills to Learn:</strong> ${rec.missingSkills.length ? rec.missingSkills.join(", ") : "None — you're ready!"}
+                        ${hasDisability === "yes" ? `<br><strong>Accessibility Fit:</strong> ${rec.accessibility}` : ""}
+                    </p>
+                </div>
+            `).join("");
 
-    const normalizedCurrent = currentSkills.map(skill =>
-        skill.toLowerCase()
-    );
-
-    const gaps = requiredSkills.filter(skill =>
-        !normalizedCurrent.includes(skill.toLowerCase())
-    );
-
-    document.getElementById("careerResult").textContent = career;
-
-    const currentResult = document.getElementById("currentResult");
-    const gapResult = document.getElementById("gapResult");
-
-    currentResult.innerHTML = "";
-    gapResult.innerHTML = "";
-
-    currentSkills.forEach(skill => {
-
-        const tag = document.createElement("span");
-        tag.className = "skill-tag";
-        tag.textContent = skill;
-
-        currentResult.appendChild(tag);
-
-    });
-
-    if (gaps.length === 0) {
-
-        const tag = document.createElement("span");
-        tag.className = "skill-tag";
-        tag.textContent = "All listed skills covered!";
-
-        gapResult.appendChild(tag);
-
-    } else {
-
-        gaps.forEach(skill => {
-
-            const tag = document.createElement("span");
-            tag.className = "gap-tag";
-            tag.textContent = skill;
-
-            gapResult.appendChild(tag);
-
+            document.getElementById("resultSection").style.display = "block";
+            document.getElementById("resultSection").scrollIntoView({ behavior: "smooth" });
         });
-
-    }
-
-    document.getElementById("resultNote").textContent =
-        "This is a basic rule-based skill comparison. " +
-        "Learn the identified skills to strengthen your career preparation.";
-
-    document.getElementById("resultSection").style.display = "block";
-
-    document.getElementById("resultSection").scrollIntoView({
-        behavior: "smooth"
-    });
-
-});
-
-</script>
+    </script>
 
 </body>
 </html>

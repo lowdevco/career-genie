@@ -2,578 +2,794 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerGenie | Student Profile</title>
 
-<title>CareerGenie | Student Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
+        html {
+            scroll-behavior: smooth;
+        }
 
-body {
-    background: #f7f5fc;
-    color: #29213a; 
-}
+        body {
+            background: #faf8ff;
+            color: #32145f;
+            overflow-x: hidden;
+        }
 
-/* HEADER */
+        /* STICKY WHITE NAVBAR */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            min-height: 82px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            padding: 10px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 1px solid #eee7fa;
+            box-shadow: 0 4px 20px rgba(50, 20, 95, 0.06);
+        }
 
-header {
-    background: linear-gradient(135deg, #32145f, #54269a);
-    padding: 18px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: white;
-}
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
 
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
+        .logo img {
+            width: 180px;
+            height: 60px;
+            object-fit: contain;
+            display: block;
+        }
 
-.logo-icon {
-    width: 43px;
-    height: 43px;
-    background: white;
-    color: #54269a;
-    border-radius: 13px;
-    display: grid;
-    place-items: center;
-    font-size: 25px;
-    font-weight: 800;
-}
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
 
-.logo h2 {
-    font-size: 23px;
-    font-weight: 700;
-}
+        .nav-links a {
+            color: #32145f;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
 
-header a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-}
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            height: 2px;
+            background: #8b43d4;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
 
-/* MAIN CONTAINER */
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #8b43d4;
+        }
 
-.container {
-    max-width: 1150px;
-    margin: 42px auto;
-    padding: 0 25px;
-}
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
 
-/* PAGE HEADING */
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 72px 20px 60px;
+            background: radial-gradient(circle at top center, #efe4ff 0%, #f8f4ff 48%, #ffffff 100%);
+            border-bottom: 1px solid #efe8fb;
+        }
 
-.heading {
-    margin-bottom: 32px;
-}
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            color: #6424a5;
+            border: 1px solid #e4d4fa;
+            padding: 7px 18px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(50, 20, 95, 0.05);
+        }
 
-.heading h1 {
-    color: #32145f;
-    font-size: 34px;
-    font-weight: 800;
-    letter-spacing: -0.8px;
-    line-height: 1.3;
-}
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            color: #32145f;
+            line-height: 1.2;
+            margin-bottom: 14px;
+            letter-spacing: -0.4px;
+        }
 
-.heading p {
-    color: #777;
-    font-size: 14px;
-    margin-top: 8px;
-    font-weight: 400;
-}
+        .hero h1 span {
+            background: linear-gradient(135deg, #8b43d4, #4c1d95);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-/* PROFILE LAYOUT */
+        .hero p {
+            color: #64537c;
+            font-size: 15px;
+            line-height: 1.85;
+            max-width: 640px;
+            margin: 0 auto;
+        }
 
-.profile-layout {
-    display: grid;
-    grid-template-columns: 300px 1fr;
-    gap: 25px;
-}
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 48px 6% 80px;
+        }
 
-.card {
-    background: white;
-    border-radius: 18px;
-    padding: 28px;
-    box-shadow: 0 5px 25px rgba(50,20,95,0.06);
-}
+        /* PROFILE LAYOUT */
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 330px 1fr;
+            gap: 28px;
+            align-items: start;
+        }
 
-/* PREMIUM PROFILE SUMMARY CARD */
+        .card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 34px 32px;
+            border: 1px solid #ece3fa;
+            box-shadow: 0 12px 32px rgba(50, 20, 95, 0.06);
+        }
 
-.profile-summary {
-    text-align: center;
-    height: fit-content;
-    padding: 38px 25px;
-    border: 1px solid #eee7f8;
-    border-radius: 20px;
-    background: linear-gradient(160deg, #ffffff, #faf7ff);
-    box-shadow: 0 8px 30px rgba(50,20,95,0.08);
-    transition: 0.3s;
-}
+        /* PROFILE SUMMARY CARD */
+        .profile-summary {
+            text-align: center;
+            padding: 36px 26px 30px;
+            border-top: 4px solid #8b43d4;
+            position: sticky;
+            top: 106px;
+        }
 
-.profile-summary:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 35px rgba(50,20,95,0.12);
-}
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b43d4, #32145f);
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            font-size: 40px;
+            font-weight: 800;
+            margin: 0 auto 20px;
+            border: 5px solid #f1e6ff;
+            box-shadow: 0 10px 24px rgba(100, 36, 165, 0.22);
+        }
 
-.avatar {
-    width: 112px;
-    height: 112px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #54269a, #32145f);
-    color: white;
-    display: grid;
-    place-items: center;
-    font-size: 42px;
-    font-weight: 800;
-    margin: 0 auto 22px;
-    border: 5px solid #eee5ff;
-    box-shadow: 0 6px 18px rgba(84,38,154,0.18);
-}
+        .profile-summary h2 {
+            color: #32145f;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            margin-bottom: 6px;
+            overflow-wrap: anywhere;
+        }
 
-.profile-summary h2 {
-    color: #32145f;
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: -0.4px;
-    margin-bottom: 7px;
-    overflow-wrap: anywhere;
-}
+        .profile-summary .course-text {
+            color: #7d6e94;
+            font-size: 13.5px;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
 
-.profile-summary p {
-    color: #81758f;
-    font-size: 13px;
-    font-weight: 500;
-    overflow-wrap: anywhere;
-}
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f3ebff;
+            color: #6424a5;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 16px;
+            border: 1px solid #e2d3f8;
+        }
 
-.status {
-    background: #eee5ff;
-    color: #54269a;
-    padding: 9px 20px;
-    border-radius: 30px;
-    display: inline-block;
-    font-size: 12px;
-    margin-top: 22px;
-    font-weight: 700;
-    border: 1px solid #e2d4fa;
-}
+        /* COMPLETION BAR */
+        .completion-box {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #f0e8fc;
+            text-align: left;
+        }
 
-/* FORM */
+        .completion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: #6e5f85;
+            margin-bottom: 8px;
+        }
 
-.section-title {
-    font-size: 20px;
-    color: #32145f;
-    margin-bottom: 25px;
-    font-weight: 700;
-}
+        .completion-header span:last-child {
+            color: #32145f;
+            font-weight: 700;
+        }
 
-.form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
+        .completion-track {
+            width: 100%;
+            height: 8px;
+            background: #f1e8fc;
+            border-radius: 999px;
+            overflow: hidden;
+        }
 
-.form-group {
-    display: flex;
-    flex-direction: column;
-}
+        .completion-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #8b43d4, #32145f);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
 
-.form-group.full {
-    grid-column: span 2;
-}
+        /* QUICK META LIST */
+        .summary-meta {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #f0e8fc;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: left;
+        }
 
-label {
-    font-size: 13px;
-    font-weight: 600;
-    color: #514663;
-    margin-bottom: 9px;
-}
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 12.8px;
+            color: #5e4f75;
+            overflow-wrap: anywhere;
+        }
 
-input, select, textarea {
-    width: 100%;
-    padding: 13px 15px;
-    border: 1px solid #e5deef;
-    border-radius: 10px;
-    outline: none;
-    background: #fcfbff;
-    font-size: 13px;
-    color: #333;
-    transition: 0.3s;
-}
+        .meta-item i {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            border-radius: 9px;
+            background: #f5effe;
+            color: #8b43d4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
 
-input:focus,
-select:focus,
-textarea:focus {
-    border-color: #7546bd;
-    box-shadow: 0 0 0 3px rgba(117,70,189,0.08);
-    background: white;
-}
+        /* FORM CARD */
+        .form-card {
+            border-top: 4px solid #8b43d4;
+        }
 
-input::placeholder,
-textarea::placeholder {
-    color: #aaa;
-}
+        .form-section {
+            margin-bottom: 30px;
+            padding-bottom: 26px;
+            border-bottom: 1px solid #f1e9fc;
+        }
 
-textarea {
-    resize: vertical;
-    min-height: 90px;
-}
+        .form-section:last-of-type {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
 
-/* BUTTONS */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            color: #32145f;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
 
-.buttons {
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-    margin-top: 28px;
-}
+        .section-title i {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #f1e6ff, #e4d0ff);
+            color: #6424a5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
 
-button {
-    border: none;
-    padding: 13px 25px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
-}
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
 
-.clear-btn {
-    background: #f0ebf7;
-    color: #54269a;
-}
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
 
-.clear-btn:hover {
-    background: #e5dcf5;
-}
+        .form-group.full {
+            grid-column: span 2;
+        }
 
-.save-btn {
-    background: linear-gradient(135deg, #54269a, #32145f);
-    color: white;
-    box-shadow: 0 4px 12px rgba(84,38,154,0.2);
-}
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #32145f;
+            margin-bottom: 8px;
+        }
 
-.save-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(84,38,154,0.25);
-}
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1.5px solid #e3d8f5;
+            border-radius: 12px;
+            outline: none;
+            background: #faf8ff;
+            font-size: 13.5px;
+            color: #32145f;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
 
-.message {
-    color: #36834b;
-    font-size: 13px;
-    margin-top: 16px;
-    text-align: right;
-}
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #8b43d4;
+            box-shadow: 0 0 0 4px rgba(139, 67, 212, 0.12);
+            background: #ffffff;
+        }
 
-/* RESPONSIVE */
+        input::placeholder,
+        textarea::placeholder {
+            color: #9a8cb0;
+        }
 
-@media(max-width: 750px) {
+        textarea {
+            resize: vertical;
+            min-height: 92px;
+        }
 
-    .profile-layout {
-        grid-template-columns: 1fr;
-    }
+        /* BUTTONS */
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+            margin-top: 30px;
+            padding-top: 22px;
+            border-top: 1px solid #f0e8fc;
+            flex-wrap: wrap;
+        }
 
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
+        button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: none;
+            padding: 13px 26px;
+            border-radius: 30px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
 
-    .form-group.full {
-        grid-column: span 1;
-    }
+        .clear-btn {
+            background: #f5effe;
+            color: #32145f;
+            border: 1px solid #e2d3f8;
+        }
 
-    header {
-        padding: 15px 5%;
-    }
+        .clear-btn:hover {
+            background: #e9dbfc;
+            transform: translateY(-2px);
+        }
 
-    .logo h2 {
-        font-size: 19px;
-    }
+        .save-btn {
+            background: linear-gradient(135deg, #8b43d4, #32145f);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(100, 36, 165, 0.24);
+        }
 
-    .heading h1 {
-        font-size: 28px;
-    }
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(100, 36, 165, 0.34);
+        }
 
-    .container {
-        margin: 30px auto;
-    }
-}
+        .message {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 18px;
+            padding: 11px 16px;
+            border-radius: 12px;
+            background: #ecfdf3;
+            border: 1px solid #bbf7d0;
+            color: #15803d;
+            font-size: 13px;
+            font-weight: 600;
+        }
 
-</style>
+        .message.show {
+            display: flex;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 960px) {
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-summary {
+                position: static;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                justify-content: center;
+                padding: 14px 5%;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .hero {
+                padding: 55px 20px 45px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .container {
+                padding: 35px 5% 60px;
+            }
+
+            .card {
+                padding: 26px 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: span 1;
+            }
+
+            .buttons {
+                flex-direction: column-reverse;
+            }
+
+            .buttons button {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
+    <!-- STICKY WHITE NAVBAR -->
+    <header class="navbar">
+        <a href="{% url 'home' %}" class="logo">
+            <img src="{% static 'images/careergenie-logo.png' %}" alt="CareerGenie Logo">
+        </a>
 
-<header>
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'Dashboard' %}">Dashboard</a>
+            <a href="{% url 'Career' %}">Career</a>
+            <a href="{% url 'Skills' %}">Skills</a>
+            <a href="{% url 'Roadmap' %}">Roadmap</a>
+            <a href="{% url 'AI Assistant' %}">AI Assistant</a>
+            <a href="{% url 'Progress' %}">Progress</a>
+            <a href="{% url 'Profile' %}" class="active">Profile</a>
+        </nav>
+    </header>
 
-    <div class="logo">
-        <div class="logo-icon">G</div>
-        <h2>CareerGenie</h2>
-    </div>
-
-    <a href="{% url 'Dashboard' %}">← Back to Dashboard</a>
-
-</header>
-
-
-<!-- MAIN CONTENT -->
-
-<div class="container">
-
-    <div class="heading">
-        <h1>Student Profile</h1>
-        <p>Manage your personal information and academic details.</p>
-    </div>
-
-
-    <div class="profile-layout">
-
-
-        <!-- PREMIUM PROFILE CARD -->
-
-        <div class="card profile-summary">
-
-            <div class="avatar" id="avatar">S</div>
-
-            <h2 id="displayName">Student Name</h2>
-
-            <p id="displayCourse">Your Course</p>
-
-            <div class="status">Student Account</div>
-
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-badge">
+            <i class="fa-solid fa-user-graduate"></i> Student Account
         </div>
+        <h1>Student <span>Profile</span></h1>
+        <p>
+            Manage your personal information, academic background, skills, and career
+            goals to keep your CareerGenie recommendations accurate.
+        </p>
+    </section>
 
+    <!-- MAIN CONTENT -->
+    <main class="container">
+        <div class="profile-layout">
 
-        <!-- PROFILE FORM -->
-
-        <div class="card">
-
-            <h3 class="section-title">Personal Information</h3>
-
-            <form id="profileForm">
-
-                <div class="form-grid">
-
-                    <div class="form-group">
-                        <label>Full Name</label>
-                        <input type="text" id="name"
-                        placeholder="Enter your full name" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Email Address</label>
-                        <input type="email" id="email"
-                        placeholder="Enter your email">
-                    </div>
-
-                    <div class="form-group">
-                        <label>Phone Number</label>
-                        <input type="tel" id="phone"
-                        placeholder="Enter phone number">
-                    </div>
-
-                    <div class="form-group">
-                        <label>Location</label>
-                        <input type="text" id="location"
-                        placeholder="Enter your location">
-                    </div>
-
-                    <div class="form-group">
-                        <label>College Name</label>
-                        <input type="text" id="college"
-                        placeholder="Enter college name">
-                    </div>
-
-                    <div class="form-group">
-                        <label>Course</label>
-                        <input type="text" id="course"
-                        placeholder="Enter your course">
-                    </div>
-
-                    <div class="form-group">
-                        <label>Academic Year</label>
-                        <select id="year">
-                            <option value="">Select Year</option>
-                            <option>First Year</option>
-                            <option>Second Year</option>
-                            <option>Third Year</option>
-                            <option>Final Year</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Stream</label>
-                        <input type="text" id="stream"
-                        placeholder="Enter your stream">
-                    </div>
-
-                    <div class="form-group">
-                        <label>Career Interest</label>
-                        <input type="text" id="career"
-                        placeholder="e.g. UI/UX Designer">
-                    </div>
-
-                    <div class="form-group">
-                        <label>Career Goal</label>
-                        <input type="text" id="goal"
-                        placeholder="Enter your career goal">
-                    </div>
-
-                    <div class="form-group full">
-                        <label>Skills</label>
-                        <textarea id="skills"
-                        placeholder="Enter your skills"></textarea>
-                    </div>
-
-                    <div class="form-group full">
-                        <label>Interests</label>
-                        <textarea id="interests"
-                        placeholder="Enter your interests"></textarea>
-                    </div>
-
+            <!-- PROFILE SUMMARY CARD -->
+            <aside class="card profile-summary">
+                <div class="avatar" id="avatar">S</div>
+                <h2 id="displayName">Student Name</h2>
+                <p class="course-text" id="displayCourse">Your Course</p>
+                <div class="status">
+                    <i class="fa-solid fa-circle-check"></i> Student Account
                 </div>
 
-
-                <div class="buttons">
-
-                    <button type="button"
-                    class="clear-btn"
-                    onclick="clearProfile()">
-                        Clear
-                    </button>
-
-                    <button type="submit" class="save-btn">
-                        Save Profile
-                    </button>
-
+                <div class="completion-box">
+                    <div class="completion-header">
+                        <span>Profile Completion</span>
+                        <span id="completionPercent">0%</span>
+                    </div>
+                    <div class="completion-track">
+                        <div class="completion-fill" id="completionFill"></div>
+                    </div>
                 </div>
 
-                <p class="message" id="message"></p>
+                <div class="summary-meta">
+                    <div class="meta-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span id="displayEmail">Add your email</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span id="displayLocation">Add your location</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fa-solid fa-bullseye"></i>
+                        <span id="displayCareer">Add career interest</span>
+                    </div>
+                </div>
+            </aside>
 
-            </form>
+            <!-- PROFILE FORM -->
+            <section class="card form-card">
+                <form id="profileForm">
+
+                    <!-- PERSONAL DETAILS -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fa-solid fa-id-card"></i>
+                            Personal Information
+                        </h3>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" placeholder="Enter your full name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" placeholder="Enter your email">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" placeholder="Enter phone number">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="location">Location</label>
+                                <input type="text" id="location" placeholder="Enter your location">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ACADEMIC DETAILS -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            Academic Details
+                        </h3>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="college">College Name</label>
+                                <input type="text" id="college" placeholder="Enter college name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="course">Course</label>
+                                <input type="text" id="course" placeholder="Enter your course">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="year">Academic Year</label>
+                                <select id="year">
+                                    <option value="">Select Year</option>
+                                    <option>First Year</option>
+                                    <option>Second Year</option>
+                                    <option>Third Year</option>
+                                    <option>Final Year</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="stream">Stream</label>
+                                <input type="text" id="stream" placeholder="Enter your stream">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CAREER & SKILLS -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fa-solid fa-compass"></i>
+                            Career Goals &amp; Skills
+                        </h3>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="career">Career Interest</label>
+                                <input type="text" id="career" placeholder="e.g. UI/UX Designer">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="goal">Career Goal</label>
+                                <input type="text" id="goal" placeholder="Enter your career goal">
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="skills">Skills</label>
+                                <textarea id="skills" placeholder="Enter your skills (e.g. Python, HTML, CSS, Figma, Excel)"></textarea>
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="interests">Interests</label>
+                                <textarea id="interests" placeholder="Enter your interests (e.g. Web Development, Design, AI, Data)"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="buttons">
+                        <button type="button" class="clear-btn" onclick="clearProfile()">
+                            <i class="fa-solid fa-rotate-left"></i> Clear
+                        </button>
+
+                        <button type="submit" class="save-btn">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Profile
+                        </button>
+                    </div>
+
+                    <div class="message" id="message">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span id="messageText"></span>
+                    </div>
+
+                </form>
+            </section>
 
         </div>
+    </main>
 
-    </div>
+    <!-- FOOTER -->
+    {% include 'footer.html' %}
 
-</div>
+    <!-- JAVASCRIPT -->
+    <script>
+        const fields = [
+            "name",
+            "email",
+            "phone",
+            "location",
+            "college",
+            "course",
+            "year",
+            "stream",
+            "career",
+            "goal",
+            "skills",
+            "interests"
+        ];
 
+        function updateSummary() {
+            const name = document.getElementById("name").value.trim();
+            const course = document.getElementById("course").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const location = document.getElementById("location").value.trim();
+            const career = document.getElementById("career").value.trim();
 
-<!-- JAVASCRIPT -->
+            document.getElementById("displayName").textContent = name || "Student Name";
+            document.getElementById("displayCourse").textContent = course || "Your Course";
+            document.getElementById("displayEmail").textContent = email || "Add your email";
+            document.getElementById("displayLocation").textContent = location || "Add your location";
+            document.getElementById("displayCareer").textContent = career || "Add career interest";
+            document.getElementById("avatar").textContent = name ? name.charAt(0).toUpperCase() : "S";
 
-<script>
+            const filledCount = fields.filter(f => document.getElementById(f).value.trim() !== "").length;
+            const percent = Math.round((filledCount / fields.length) * 100);
+            document.getElementById("completionPercent").textContent = percent + "%";
+            document.getElementById("completionFill").style.width = percent + "%";
+        }
 
-const fields = [
-    "name",
-    "email",
-    "phone",
-    "location",
-    "college",
-    "course",
-    "year",
-    "stream",
-    "career",
-    "goal",
-    "skills",
-    "interests"
-];
+        function showStatusMessage(text) {
+            const box = document.getElementById("message");
+            document.getElementById("messageText").textContent = text;
+            box.classList.add("show");
+            setTimeout(() => box.classList.remove("show"), 3500);
+        }
 
+        function loadProfile() {
+            fields.forEach(field => {
+                document.getElementById(field).value = localStorage.getItem("cg_" + field) || "";
+            });
+            updateSummary();
+        }
 
-function updateSummary() {
-
-    const name = document.getElementById("name").value;
-    const course = document.getElementById("course").value;
-
-    document.getElementById("displayName").textContent =
-        name || "Student Name";
-
-    document.getElementById("displayCourse").textContent =
-        course || "Your Course";
-
-    document.getElementById("avatar").textContent =
-        name ? name.trim().charAt(0).toUpperCase() : "S";
-}
-
-
-function loadProfile() {
-
-    fields.forEach(field => {
-
-        document.getElementById(field).value =
-            localStorage.getItem("cg_" + field) || "";
-
-    });
-
-    updateSummary();
-}
-
-
-document.getElementById("profileForm")
-.addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    fields.forEach(field => {
-
-        localStorage.setItem(
-            "cg_" + field,
-            document.getElementById(field).value.trim()
-        );
-
-    });
-
-    updateSummary();
-
-    document.getElementById("message").textContent =
-        "Profile saved successfully!";
-
-});
-
-
-function clearProfile() {
-
-    if (confirm("Are you sure you want to clear your profile?")) {
-
-        fields.forEach(field => {
-
-            localStorage.removeItem("cg_" + field);
-
-            document.getElementById(field).value = "";
-
+        document.getElementById("profileForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            fields.forEach(field => {
+                localStorage.setItem("cg_" + field, document.getElementById(field).value.trim());
+            });
+            updateSummary();
+            showStatusMessage("Profile saved successfully!");
         });
 
-        updateSummary();
+        function clearProfile() {
+            if (confirm("Are you sure you want to clear your profile?")) {
+                fields.forEach(field => {
+                    localStorage.removeItem("cg_" + field);
+                    document.getElementById(field).value = "";
+                });
+                updateSummary();
+                showStatusMessage("Profile cleared successfully.");
+            }
+        }
 
-        document.getElementById("message").textContent =
-            "Profile cleared successfully.";
+        fields.forEach(field => {
+            const el = document.getElementById(field);
+            el.addEventListener("input", updateSummary);
+            el.addEventListener("change", updateSummary);
+        });
 
-    }
-
-}
-
-
-fields.forEach(field => {
-
-    document.getElementById(field)
-    .addEventListener("input", updateSummary);
-
-});
-
-
-loadProfile();
-
-</script>
+        loadProfile();
+    </script>
 
 </body>
 </html>
