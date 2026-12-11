@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerGenie | {% block title %}{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'auth.css' %}">
+    <link rel="stylesheet" href="{% static 'global.css' %}">
+</head>
+<body>
+    <main class="auth-shell">
+        <section class="auth-brand" style="--hero: url('{% static 'images/hero-banner.png' %}')">
+            <a href="{% url 'home' %}" class="auth-logo">
+                <img src="{% static 'images/careergenie-logo.png' %}" alt="CareerGenie home">
+            </a>
+
+            <div class="auth-copy">
+                <span class="auth-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> AI career guidance for students</span>
+                <h1>{% block brand_title %}{% endblock %}</h1>
+                <p>{% block brand_text %}{% endblock %}</p>
+                <ul class="auth-points">
+                    <li><i class="fa-solid fa-compass"></i> Careers matched to your interests and skills</li>
+                    <li><i class="fa-solid fa-route"></i> A step-by-step roadmap with saved progress</li>
+                    <li><i class="fa-solid fa-comments"></i> An assistant that knows your goals</li>
+                </ul>
+            </div>
+
+            <p class="auth-foot">&copy; 2026 CareerGenie</p>
+        </section>
+
+        <section class="auth-panel">
+            <div class="auth-panel-top">
+                <a href="{% url 'home' %}" class="auth-mobile-logo">
+                    <img src="{% static 'images/careergenie-logo.png' %}" alt="CareerGenie home">
+                </a>
+                <a href="{% url 'home' %}" class="auth-back"><i class="fa-solid fa-arrow-left"></i> Back to home</a>
+            </div>
+
+            <div class="auth-form">
+                <h2>{% block heading %}{% endblock %}</h2>
+                <p class="auth-sub">{% block subheading %}{% endblock %}</p>
+
+                {% if messages %}
+                <div class="auth-alerts" role="alert">
+                    {% for message in messages %}
+                    <p class="auth-alert {{ message.tags }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% block form %}{% endblock %}
+            </div>
+        </section>
+    </main>
+</body>
+</html>

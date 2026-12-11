@@ -1,0 +1,152 @@
+{% extends 'app_base.html' %}
+{% block title %}My Journey{% endblock %}
+{% block content %}
+{% if path %}
+<section class="banner">
+    <div class="banner-text">
+        <div class="badge"><i class="fa-solid fa-route"></i> My Career Journey</div>
+        <h1>{{ path.title }}</h1>
+        <p>{{ path.summary }}</p>
+    </div>
+    <div class="banner-actions">
+        <a href="{% url 'assistant' %}" class="btn light"><i class="fa-solid fa-comments"></i> Ask about this career</a>
+        <a href="{% url 'career' %}" class="btn ghost">Change career</a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="grid">
+        <div class="card">
+            <span class="stat">{{ path.progress }}%</span>
+            <span class="stat-label">Roadmap complete</span>
+            <div class="progress-track"><div class="progress-fill" style="width: {{ path.progress }}%"></div></div>
+        </div>
+        <div class="card">
+            <span class="stat">{{ completed_steps }} / {{ path.steps.all|length }}</span>
+            <span class="stat-label">Steps finished</span>
+        </div>
+        <div class="card">
+            <span class="stat">{{ acquired_skills }} / {{ path.skill_gaps.all|length }}</span>
+            <span class="stat-label">Skill gaps closed</span>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-heading">
+        <span class="eyebrow">Skill gap analysis</span>
+        <h2>What you have and what to learn</h2>
+    </div>
+    {% if path.strengths %}
+    <div class="card" style="margin-bottom: 20px;">
+        <h3>Strengths you already bring</h3>
+        <div>{% for skill in path.strengths %}<span class="tag">{{ skill }}</span>{% endfor %}</div>
+    </div>
+    {% endif %}
+    <div class="grid two">
+        {% for gap in path.skill_gaps.all %}
+        <div class="card" id="skill-{{ gap.pk }}">
+            <h3>{% if gap.acquired %}<i class="fa-solid fa-circle-check" style="color: #1d6b3c;"></i> {% endif %}{{ gap.name }}</h3>
+            <p>{{ gap.reason }}</p>
+            <p class="grow"><strong>How to learn:</strong> {{ gap.how_to_learn }}</p>
+            <form method="post" action="{% url 'toggle_skill' gap.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="btn small {% if gap.acquired %}soft{% endif %}">
+                    {% if gap.acquired %}Mark as still learning{% else %}I have learned this{% endif %}
+                </button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-heading">
+        <span class="eyebrow">Roadmap</span>
+        <h2>Your step-by-step plan</h2>
+        <p>Mark each step complete as you finish it. Progress is saved to your account.</p>
+    </div>
+    <div class="timeline">
+        {% for step in path.steps.all %}
+        <article class="step {% if step.completed %}done{% endif %}" id="step-{{ step.pk }}">
+            <div class="step-number">{% if step.completed %}<i class="fa-solid fa-check"></i><span class="sr-only">Completed</span>{% else %}{{ step.order }}{% endif %}</div>
+            <div>
+                <h3>{{ step.title }}</h3>
+                <p>{{ step.description }}</p>
+                {% if step.duration %}<p class="meta"><i class="fa-regular fa-clock"></i> {{ step.duration }}</p>{% endif %}
+                {% if step.resources %}<p class="meta"><i class="fa-solid fa-book-open"></i> {{ step.resources }}</p>{% endif %}
+
+                {% if step.links %}
+                <ul class="links">
+                    {% for link in step.links %}
+                    <li>
+                        <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-solid {% if link.type == 'video' %}fa-circle-play{% elif link.type == 'course' %}fa-graduation-cap{% elif link.type == 'docs' %}fa-book{% elif link.type == 'practice' %}fa-laptop-code{% else %}fa-newspaper{% endif %}"></i>
+                            <span>{{ link.title }}</span>
+                            <small>{{ link.type }}</small>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% elif step.links_checked %}
+                <div class="links-empty">
+                    <p><i class="fa-solid fa-circle-info"></i> CareerGenie could not find verified learning links for this step.</p>
+                    <div class="links-empty-actions">
+                        <a href="https://www.youtube.com/results?search_query={{ path.title|urlencode }}+{{ step.title|urlencode }}" target="_blank" rel="noopener noreferrer" class="btn small soft">
+                            <i class="fa-brands fa-youtube"></i> Search YouTube
+                        </a>
+                        <form method="post" action="{% url 'find_links' step.pk %}" data-busy="Searching...">
+                            {% csrf_token %}
+                            <button type="submit" class="btn small soft">Try again</button>
+                        </form>
+                    </div>
+                </div>
+                {% else %}
+                <form method="post" action="{% url 'find_links' step.pk %}" class="links-find" data-busy="Finding links...">
+                    {% csrf_token %}
+                    <button type="submit" class="btn small soft"><i class="fa-solid fa-link"></i> Find learning links</button>
+                </form>
+                {% endif %}
+            </div>
+            <form method="post" action="{% url 'toggle_step' step.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="btn small {% if step.completed %}soft{% endif %}">
+                    {% if step.completed %}Undo{% else %}Mark complete{% endif %}
+                </button>
+            </form>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% else %}
+<section class="card empty">
+    <div class="card-icon"><i class="fa-solid fa-route"></i></div>
+    <h3>No career chosen yet</h3>
+    <p>Choose a career to see your skill gaps and a personalised roadmap here.</p>
+    <a href="{% url 'career' %}" class="btn">Discover careers</a>
+</section>
+{% endif %}
+
+{% if other_paths %}
+<section class="section" style="margin-top: 36px;">
+    <div class="section-heading">
+        <span class="eyebrow">History</span>
+        <h2>Other careers you explored</h2>
+        <p>Switching keeps the progress saved on each career.</p>
+    </div>
+    <div class="grid">
+        {% for other in other_paths %}
+        <div class="card">
+            <h3>{{ other.title }}</h3>
+            <p class="grow">{{ other.progress }}% complete</p>
+            <form method="post" action="{% url 'select_career' %}">
+                {% csrf_token %}
+                <input type="hidden" name="title" value="{{ other.title }}">
+                <button type="submit" class="btn small soft">Switch to this career</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

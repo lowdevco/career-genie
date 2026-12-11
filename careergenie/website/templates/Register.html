@@ -1,0 +1,35 @@
+{% extends 'auth_base.html' %}
+{% block title %}Create Account{% endblock %}
+{% block brand_title %}Find the career that fits you, then get there step by step{% endblock %}
+{% block brand_text %}Create a free account in under a minute. Your profile, career matches and roadmap progress are saved as you go.{% endblock %}
+{% block heading %}Create your account{% endblock %}
+{% block subheading %}It is free and takes less than a minute.{% endblock %}
+
+{% block form %}
+<form method="post" action="{% url 'register' %}">
+    {% csrf_token %}
+    <div class="field">
+        <label for="full_name">Full name</label>
+        <div class="input-wrap">
+            <i class="fa-regular fa-user"></i>
+            <input type="text" id="full_name" name="full_name" placeholder="Your full name" maxlength="100" autocomplete="name" required autofocus>
+        </div>
+    </div>
+    <div class="field">
+        <label for="email">Email address</label>
+        <div class="input-wrap">
+            <i class="fa-regular fa-envelope"></i>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+    </div>
+    <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="password" name="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required>
+        </div>
+    </div>
+    <button type="submit" class="auth-submit">Create account</button>
+</form>
+<p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Login</a></p>
+{% endblock %}

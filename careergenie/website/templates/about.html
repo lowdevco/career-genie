@@ -28,7 +28,6 @@
             overflow-x: hidden;
         }
 
-        /* NAVBAR */
         .navbar {
             width: 100%;
             min-height: 85px;
@@ -113,7 +112,6 @@
             box-shadow: 0 10px 22px rgba(100, 36, 165, 0.32);
         }
 
-        /* HERO */
         .hero {
             text-align: center;
             padding: 95px 20px 80px;
@@ -201,7 +199,6 @@
             color: #7a6b90;
         }
 
-        /* ABOUT CONTENT */
         .about-section {
             padding: 90px 8%;
             background: #ffffff;
@@ -286,7 +283,6 @@
             transform: scale(1.03);
         }
 
-        /* MISSION AND VISION */
         .mission-section {
             padding: 85px 8%;
             background: linear-gradient(180deg, #f5effe 0%, #faf8ff 100%);
@@ -361,7 +357,6 @@
             line-height: 1.9;
         }
 
-        /* WHY CAREERGENIE */
         .why-section {
             padding: 85px 8% 95px;
             background: #ffffff;
@@ -419,7 +414,6 @@
             line-height: 1.8;
         }
 
-        /* RESPONSIVE */
         @media (max-width: 960px) {
             .hero-highlights {
                 grid-template-columns: repeat(2, 1fr);
@@ -485,11 +479,11 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{% static 'global.css' %}">
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
     <header class="navbar">
         <a href="{% url 'home' %}" class="brand">
             <img src="{% static 'images/careergenie-logo.png' %}"
@@ -503,10 +497,10 @@
             <a href="{% url 'features' %}">Features</a>
         </nav>
 
-        <a href="{% url 'Dashboard' %}" class="dashboard-btn">Dashboard</a>
+        <a href="{% url 'dashboard' %}" class="dashboard-btn">Dashboard</a>
+        {% include 'menu_toggle.html' %}
     </header>
 
-    <!-- HERO -->
     <section class="hero">
         <div class="hero-badge">
             <i class="fa-solid fa-sparkles"></i> Smart Career Guidance
@@ -544,7 +538,6 @@
         </div>
     </section>
 
-    <!-- ABOUT -->
     <section class="about-section">
         <div class="about-container">
             <div class="about-content">
@@ -591,13 +584,12 @@
             </div>
 
             <div class="about-visual">
-                <img src="{% static 'Gemini_Generated_Image_.png' %}"
+                <img src="{% static 'images/about-students.png' %}"
                      alt="Students planning their career with CareerGenie">
             </div>
         </div>
     </section>
 
-    <!-- MISSION AND VISION -->
     <section class="mission-section">
         <div class="section-heading">
             <span class="section-eyebrow">Our Purpose</span>
@@ -632,7 +624,6 @@
         </div>
     </section>
 
-    <!-- WHY CAREERGENIE -->
     <section class="why-section">
         <div class="section-heading">
             <span class="section-eyebrow">Why Us</span>
@@ -676,7 +667,6 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
     {% include 'footer.html' %}
 
 </body>

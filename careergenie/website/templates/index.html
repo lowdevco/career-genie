@@ -29,7 +29,6 @@
             overflow-x: hidden;
         }
 
-        /* NAVBAR */
         .navbar {
             width: 100%;
             min-height: 85px;
@@ -115,7 +114,6 @@
             box-shadow: 0 10px 22px rgba(100, 36, 165, 0.32);
         }
 
-        /* HOME HERO */
         .hero {
             min-height: 610px;
             display: flex;
@@ -274,7 +272,6 @@
             font-size: 14px;
         }
 
-        /* COMMON SECTIONS */
         .section-padding {
             padding: 90px 7%;
         }
@@ -316,7 +313,6 @@
             line-height: 1.75;
         }
 
-        /* ABOUT — MISSION & VISION BANNERS */
         .about {
             background: linear-gradient(180deg, #faf8ff 0%, #f3ebff 100%);
             position: relative;
@@ -478,7 +474,6 @@
             flex-shrink: 0;
         }
 
-        /* SHARED CARD ICON */
         .card-icon {
             width: 60px;
             height: 60px;
@@ -512,7 +507,6 @@
             margin-top: 46px;
         }
 
-        /* FEATURES SECTION */
         .features {
             background: #ffffff;
         }
@@ -564,7 +558,6 @@
             color: #ffffff;
         }
 
-        /* CTA / CONTACT SECTION */
         .contact {
             background: linear-gradient(180deg, #faf8ff 0%, #f3ebff 100%);
         }
@@ -657,7 +650,6 @@
             background: #f5effe;
         }
 
-        /* RESPONSIVE */
         @media (max-width: 960px) {
             .navbar {
                 padding: 12px 4% !important;
@@ -767,11 +759,11 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{% static 'global.css' %}">
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
     <header class="navbar">
         <a href="{% url 'home' %}" class="brand">
             <img src="{% static 'images/careergenie-logo.png' %}"
@@ -785,12 +777,12 @@
             <a href="{% url 'features' %}">Features</a>
         </nav>
 
-        <a href="{% url 'Dashboard' %}" class="login-btn">
+        <a href="{% url 'dashboard' %}" class="login-btn">
             Dashboard
         </a>
+        {% include 'menu_toggle.html' %}
     </header>
 
-    <!-- HERO SECTION -->
     <section class="hero" id="home">
         <div class="hero-content">
             <span class="tagline">
@@ -829,10 +821,9 @@
             </div>
         </div>
 
-        <!-- HERO IMAGE -->
         <div class="hero-visual" aria-hidden="true">
             <img
-                src="{% static 'a_clean_modern_marketing_hero_banner_style_composi.png' %}"
+                src="{% static 'images/hero-banner.png' %}"
                 alt=""
                 fetchpriority="high"
                 decoding="async"
@@ -840,7 +831,6 @@
         </div>
     </section>
 
-    <!-- ABOUT SECTION (MISSION & VISION) -->
     <section class="about section-padding" id="about">
         <div class="section-heading">
             <span class="small-title">About CareerGenie</span>
@@ -853,7 +843,6 @@
 
         <div class="about-content">
 
-            <!-- OUR MISSION BANNER -->
             <div class="about-card mission-card">
                 <i class="fa-solid fa-bullseye mv-watermark" aria-hidden="true"></i>
 
@@ -885,7 +874,6 @@
                 </ul>
             </div>
 
-            <!-- OUR VISION BANNER -->
             <div class="about-card vision-card">
                 <i class="fa-solid fa-rocket mv-watermark" aria-hidden="true"></i>
 
@@ -925,7 +913,6 @@
         </div>
     </section>
 
-    <!-- FEATURES SECTION -->
     <section class="features section-padding" id="features">
         <div class="section-heading">
             <span class="small-title">What We Offer</span>
@@ -990,7 +977,6 @@
         </div>
     </section>
 
-    <!-- CTA / CONTACT SECTION -->
     <section class="contact section-padding" id="contact">
         <div class="contact-box">
             <span class="small-title">Your Future Begins Now</span>
@@ -1005,7 +991,6 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
     {% include 'footer.html' %}
 
 </body>
