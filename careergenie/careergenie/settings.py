@@ -12,20 +12,17 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 
+from decouple import Csv, config
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Values come from careergenie/.env (see .env.example); real environment variables win.
+SECRET_KEY = config('SECRET_KEY')
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
+DEBUG = config('DEBUG', default=False, cast=bool)
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-em8#7f0u^j%+hytf7)&c#2xvh5poph-ie8@&$c*d_ies3722ar'
-
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='127.0.0.1,localhost', cast=Csv())
 
 
 # Application definition
@@ -118,6 +115,9 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'dashboard'
+
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
@@ -126,8 +126,27 @@ STATICFILES_DIRS = [
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {'console': {'class': 'logging.StreamHandler'}},
+    'loggers': {'website': {'handlers': ['console'], 'level': 'INFO'}},
+}
+
 MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+
+# AI providers, tried in this order. Each model list is walked before moving to the next provider.
+GROQ_API_KEY = config('GROQ_API_KEY', default='')
+NVIDIA_API_KEY = config('NVIDIA_API_KEY', default='')
+GEMINI_API_KEY = config('GEMINI_API_KEY', default='')
+
+GROQ_MODELS = config('GROQ_MODELS', default='openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b', cast=Csv())
+NVIDIA_MODELS = config('NVIDIA_MODELS', default='meta/llama-3.3-70b-instruct,meta/llama-3.1-70b-instruct,meta/llama-3.1-8b-instruct', cast=Csv())
+GEMINI_MODELS = config('GEMINI_MODELS', default='gemini-3.6-flash,gemini-3.5-flash-lite,gemini-flash-lite-latest', cast=Csv())
+
+AI_TIMEOUT = config('AI_TIMEOUT', default=40, cast=float)

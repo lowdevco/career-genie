@@ -1,0 +1,37 @@
+<form method="post" action="{% url 'career' %}" class="card" data-busy="Finding careers, this takes a few seconds...">
+    {% csrf_token %}
+    <div class="section-heading">
+        <span class="eyebrow">Your answers</span>
+        <h2>{% if compact %}Update your answers{% else %}Tell us about yourself{% endif %}</h2>
+        <p>Pre-filled from your profile. Changes are saved to your profile too.</p>
+    </div>
+    <div class="form-grid{% if compact %} single{% endif %}">
+        <div class="field-block">
+            {% include 'form_field.html' with field=form.interests %}
+            <div class="chips">
+                <button type="button" class="chip" data-target="id_interests" data-chip="Coding">+ Coding</button>
+                <button type="button" class="chip" data-target="id_interests" data-chip="Design">+ Design</button>
+                <button type="button" class="chip" data-target="id_interests" data-chip="Data and Math">+ Data and Math</button>
+                <button type="button" class="chip" data-target="id_interests" data-chip="Business">+ Business</button>
+                <button type="button" class="chip" data-target="id_interests" data-chip="Healthcare">+ Healthcare</button>
+                <button type="button" class="chip" data-target="id_interests" data-chip="Teaching">+ Teaching</button>
+            </div>
+        </div>
+        <div class="field-block">
+            {% include 'form_field.html' with field=form.skills %}
+            <div class="chips">
+                <button type="button" class="chip" data-target="id_skills" data-chip="Python">+ Python</button>
+                <button type="button" class="chip" data-target="id_skills" data-chip="HTML and CSS">+ HTML and CSS</button>
+                <button type="button" class="chip" data-target="id_skills" data-chip="Excel">+ Excel</button>
+                <button type="button" class="chip" data-target="id_skills" data-chip="Figma">+ Figma</button>
+                <button type="button" class="chip" data-target="id_skills" data-chip="Communication">+ Communication</button>
+            </div>
+        </div>
+        {% include 'form_field.html' with field=form.education full=True %}
+        {% include 'form_field.html' with field=form.dislikes %}
+        {% include 'form_field.html' with field=form.accessibility_needs %}
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="btn"><i class="fa-solid fa-wand-magic-sparkles"></i> {% if compact %}Refresh suggestions{% else %}Suggest careers{% endif %}</button>
+    </div>
+</form>

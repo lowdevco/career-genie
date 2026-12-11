@@ -27,7 +27,6 @@
             overflow-x: hidden;
         }
 
-        /* NAVBAR */
         .navbar {
             width: 100%;
             min-height: 85px;
@@ -112,7 +111,6 @@
             box-shadow: 0 10px 22px rgba(100, 36, 165, 0.32);
         }
 
-        /* HERO SECTION */
         .hero {
             text-align: center;
             padding: 95px 20px 80px;
@@ -188,7 +186,6 @@
             font-size: 13px;
         }
 
-        /* SECTION HEADING */
         .section-eyebrow {
             display: inline-block;
             font-size: 12px;
@@ -218,7 +215,6 @@
             line-height: 1.7;
         }
 
-        /* FEATURES */
         .features-section {
             padding: 88px 8%;
             background: #ffffff;
@@ -300,7 +296,6 @@
             line-height: 1.8;
         }
 
-        /* HOW IT WORKS */
         .how-section {
             padding: 88px 8% 96px;
             background: linear-gradient(180deg, #f5effe 0%, #faf8ff 100%);
@@ -371,7 +366,6 @@
             line-height: 1.85;
         }
 
-        /* RESPONSIVE */
         @media (max-width: 960px) {
             .features-grid,
             .steps-grid {
@@ -422,11 +416,11 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{% static 'global.css' %}">
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
     <header class="navbar">
         <a href="{% url 'home' %}" class="brand">
             <img src="{% static 'images/careergenie-logo.png' %}" alt="CareerGenie Logo" class="brand-logo">
@@ -438,10 +432,10 @@
             <a href="{% url 'features' %}" class="active">Features</a>
         </nav>
 
-        <a href="{% url 'Dashboard' %}" class="dashboard-btn">Dashboard</a>
+        <a href="{% url 'dashboard' %}" class="dashboard-btn">Dashboard</a>
+        {% include 'menu_toggle.html' %}
     </header>
 
-    <!-- HERO -->
     <section class="hero">
         <div class="hero-badge">
             <i class="fa-solid fa-wand-magic-sparkles"></i> Smart Career Tools
@@ -463,7 +457,6 @@
         </div>
     </section>
 
-    <!-- FEATURES -->
     <section class="features-section">
         <div class="section-heading">
             <span class="section-eyebrow">Platform Capabilities</span>
@@ -510,7 +503,6 @@
         </div>
     </section>
 
-    <!-- HOW IT WORKS -->
     <section class="how-section">
         <div class="section-heading">
             <span class="section-eyebrow">Simple Process</span>
@@ -542,7 +534,6 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
     {% include 'footer.html' %}
 
 </body>

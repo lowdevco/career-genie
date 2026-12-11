@@ -1,7 +1,4 @@
 
-/* =========================
-   GLOBAL STYLING
-========================= */
 
 * {
     margin: 0;
@@ -28,11 +25,6 @@ body {
     --text-dark: #29213b;
     --text-light: #777184;
 }
-
-
-/* =========================
-   NAVIGATION BAR
-========================= */
 
 .navbar {
     width: 100%;
@@ -105,11 +97,6 @@ body {
     background: var(--dark-purple);
     transform: translateY(-2px);
 }
-
-
-/* =========================
-   HERO SECTION
-========================= */
 
 .hero {
     min-height: 570px;
@@ -218,11 +205,6 @@ body {
     letter-spacing: 1px;
 }
 
-
-/* =========================
-   HERO IMAGE CARD
-========================= */
-
 .hero-image {
     width: 350px;
     min-height: 330px;
@@ -274,11 +256,6 @@ body {
     line-height: 1.8;
 }
 
-
-/* =========================
-   COMMON SECTION STYLING
-========================= */
-
 .section-padding {
     padding: 85px 10%;
 }
@@ -314,11 +291,6 @@ body {
     font-size: 14px;
     color: var(--text-light);
 }
-
-
-/* =========================
-   ABOUT SECTION
-========================= */
 
 .about {
     background: #ffffff;
@@ -383,11 +355,6 @@ body {
     color: var(--text-light);
 }
 
-
-/* =========================
-   FEATURES SECTION
-========================= */
-
 .features {
     background: #faf8ff;
 }
@@ -434,11 +401,6 @@ body {
     color: var(--text-light);
 }
 
-
-/* =========================
-   CONTACT SECTION
-========================= */
-
 .contact {
     background: #ffffff;
 }
@@ -477,11 +439,6 @@ body {
     margin-bottom: 28px;
 }
 
-
-/* =========================
-   FOOTER
-========================= */
-
 .footer {
     background: #2d2044;
 
@@ -510,11 +467,6 @@ body {
     font-size: 11px;
     color: #aaa0bb;
 }
-
-
-/* =========================
-   RESPONSIVE DESIGN
-========================= */
 
 @media (max-width: 1000px) {
 
